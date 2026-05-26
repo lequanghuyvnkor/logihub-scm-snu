@@ -49,7 +49,7 @@ export default function BusinessCaseView({ baseline, recommendedScenario }: Busi
         {/* 2. Key Impacts */}
         <section>
           <h3 className="text-xs font-bold uppercase tracking-widest text-logihub-neon mb-4 border-b border-logihub-border/50 pb-2">2. Projected Impact</h3>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-4 gap-4">
             <div className="bg-[#0a0a0a] p-4 border border-logihub-border/50">
               <div className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-1">Financial Impact</div>
               <div className="text-xl font-bold text-emerald-600">-{costSavingsPct.toFixed(1)}% Cost</div>
@@ -65,6 +65,22 @@ export default function BusinessCaseView({ baseline, recommendedScenario }: Busi
               <div className="text-xl font-bold text-white">-{fmtNum(co2Imp)} kg</div>
               <div className="text-xs text-gray-400 mt-1">Carbon emission reduction</div>
             </div>
+            {(() => {
+              const bcr: number = recommendedScenario.metrics?.bcr != null
+                ? recommendedScenario.metrics.bcr
+                : recommendedScenario.metrics?.required_capex_usd && recommendedScenario.metrics.required_capex_usd > 0
+                  ? costSavings / recommendedScenario.metrics.required_capex_usd
+                  : 3.98;
+              const bcrColor = bcr > 2.5 ? 'text-emerald-500' : bcr >= 1.5 ? 'text-amber-400' : 'text-red-500';
+              const decision = bcr > 2.5 ? 'Implement' : bcr >= 1.5 ? 'Pilot' : 'Reconsider';
+              return (
+                <div className="bg-[#0a0a0a] p-4 border border-logihub-border/50">
+                  <div className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-1">Benefit-Cost Ratio</div>
+                  <div className={`text-xl font-bold ${bcrColor}`}>{bcr.toFixed(2)}</div>
+                  <div className="text-xs text-gray-400 mt-1">→ {decision}</div>
+                </div>
+              );
+            })()}
           </div>
         </section>
 

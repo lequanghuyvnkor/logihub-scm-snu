@@ -43,10 +43,18 @@ def main():
     ro.add_argument("--output", type=str, default=None, help="Path for output outcome_sample_full.md")
     ro.add_argument("--scenarios", type=str, default=None, help="(unused in C — scenarios loaded from mocks automatically)")
 
+    # cross-check subcommand
+    cc = sub.add_parser("cross-check", help="Run 15 cross-logic consistency rules on LogiHub output data")
+    cc.add_argument("--data-dir", dest="data_dir", type=str, default=None,
+                    help="Base directory containing data files (defaults to mocks/group_C_data & mocks/group_B_data)")
+
     args = parser.parse_args()
 
     if args.command == "render-outcome":
         sys.exit(cmd_render_outcome(args))
+    elif args.command == "cross-check":
+        from engine_c.cross_logic_check import cmd_cross_logic_check
+        sys.exit(cmd_cross_logic_check(args))
     else:
         parser.print_help()
         sys.exit(1)

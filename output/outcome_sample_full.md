@@ -344,13 +344,14 @@ The 6-hub S3 architecture reflects a deliberate product-warehouse taxonomy align
 | Event ID | Event Window | Affected Families | Affected Hubs | Risk | Top Action |
 |----------|-------------|------------------|--------------|------|-----------|
 | E1 | M01_Ecommerce_Misc_peak_window | Ecommerce_Misc | GG_METRO, BS_PORT | Last-mile delivery delays and SLA breach during M0... | Add temporary 3PL contracts for last-mile delivery... |
-| E2 | M01-M02_Fresh_Food_peak_window | Fresh_Food, FMCG_Packaged | SJ_SECURE, DJ_CENTRAL, GG_METRO | Cold-chain capacity overflow and Seollal gift-set ... | Pre-position cold-chain gift-set inventory at SJ_S... |
+| E2 | M01-M02_Fresh_Food_peak_window | Fresh_Food, FMCG_Packaged | SJ_SECURE, DJ_CENTRAL, GG_METRO | Cold-chain capacity overflow and Seollal gift-set ... | Begin inventory build at SJ_SECURE from D-14 (supp... |
 | E3 | M02-M03_Durables_Electronics_peak_window | Durables_Electronics | GG_METRO, IC_AIRPORT | Capacity overflow at IC_AIRPORT and GG_METRO durin... | Pre-position 30% launch inventory 2 weeks before r... |
 | E4 | M07-M08_Industrial_Materials_peak_window | Industrial_Materials | BS_PORT, GW_BULKY | Storage shortage for bulky inventory during M07-M0... | Lease overflow yard within 30km of BS_PORT (gap 18... |
 | E5 | M09-M10_Fresh_Food_FMCG_peak_window | Fresh_Food, FMCG_Packaged | GG_METRO, DJ_CENTRAL, BS_PORT | Fresh_Food cold-chain SLA breach in final week bef... | Begin cold-chain inventory build at SJ_SECURE and ... |
-| E6 | M11_FMCG_Packaged_peak_window | FMCG_Packaged, Ecommerce_Misc | GG_METRO, BS_PORT, DJ_CENTRAL | Extended demand surge requiring flex ops across 4-... | Increase inbound receiving slot capacity +25% star... |
+| E6 | M11_FMCG_Packaged_Ecommerce_peak_window | FMCG_Packaged, Ecommerce_Misc | GG_METRO, BS_PORT, DJ_CENTRAL | Extended demand surge requiring flex ops across 4-... | Increase inbound receiving slot capacity +25% star... |
 | E7 | M11-M12_Durables_Electronics_peak_window | Durables_Electronics | SJ_SECURE, IC_AIRPORT, GG_METRO | Elevated theft/loss risk on high-value electronics... | Route high-value electronics (>USD 500/unit) throu... |
 | E8 | M12_Fresh_Food_peak_window | Fresh_Food | SJ_SECURE, GG_METRO | Cold-chain capacity constraint for premium year-en... | Reserve 20% cold-chain capacity at SJ_SECURE for p... |
+| E9 | M05_Spring_Ecommerce_Durables_peak_window | Ecommerce_Misc, Durables_Electronics, FMCG_Packaged | GG_METRO, IC_AIRPORT | May spring corridor underestimated if only Novembe... | Enroll high-probability SKUs into guaranteed-deliv... |
 
 **Heuristic note:** Seasonal indices are industry heuristics. Production engine requires STL decomposition on 2-3yr enterprise shipment history.
 

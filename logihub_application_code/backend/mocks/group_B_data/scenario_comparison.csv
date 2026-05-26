@@ -1,10 +1,10 @@
-scenario_id,scenario_name,total_cost,service_level_pct
-S0,Scenario S0,4845261.15,91.52
-S1,Scenario S1,4516285.92,85.07
-S2,Scenario S2,4279787.67,88.2
-S3,Scenario S3,4634805.24,85.02
-S4,Scenario S4,3224726.94,95.59
-S5,Scenario S5,2034753.32,87.7
-S6,Scenario S6,1336392.9,89.57
-S7,Scenario S7,3239377.25,86.62
-S8,Scenario S8,2506781.45,85.13
+scenario_id,scenario_name,total_cost,service_level_pct,estimated_capex_usd,annual_saving_usd,bcr,bcr_decision
+S0,Scenario S0,4845261.15,91.52,0,0.0,0.0,Baseline
+S1,Scenario S1,4516285.92,85.07,45000,348713.74,7.75,Implement
+S2,Scenario S2,4279787.67,88.2,85000,599401.89,7.05,Implement
+S3,Scenario S3,4634805.24,85.02,142000,565473.0,3.98,Implement
+S4,Scenario S4,3224726.94,95.59,200000,1717766.26,8.59,Implement
+S5,Scenario S5,2034753.32,87.7,280000,2979138.3,10.64,Implement
+S6,Scenario S6,1336392.9,89.57,350000,3719400.35,10.63,Implement
+S7,Scenario S7,3239377.25,86.62,190000,1702236.93,8.96,Implement
+S8,Scenario S8,2506781.45,85.13,240000,2478788.48,10.33,Implement

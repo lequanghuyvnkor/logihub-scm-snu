@@ -1,0 +1,438 @@
+{
+  "_meta": {
+    "source": "LogiHub Group A — Product Sub-code Density Reference Table",
+    "description": "60 product sub-codes (10 per product family) with realistic bulk densities and handling classifications for volumetric weight conversion.",
+    "density_unit": "kg/m3",
+    "version": "1.0",
+    "product_families": [
+      "Fresh_Food",
+      "FMCG_Packaged",
+      "Pharmaceuticals",
+      "Industrial_Materials",
+      "Durables_Electronics",
+      "Ecommerce_Misc"
+    ]
+  },
+  "density_table": [
+    {
+      "sub_code": "FF-001",
+      "product_family": "Fresh_Food",
+      "description": "Fresh fruit (mixed, packed in produce trays with ventilation)",
+      "density_kg_per_m3": 380,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-002",
+      "product_family": "Fresh_Food",
+      "description": "Fresh vegetables (leafy greens, root vegetables, field produce)",
+      "density_kg_per_m3": 340,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-003",
+      "product_family": "Fresh_Food",
+      "description": "Chilled meat (bone-in cuts and whole carcass sections on trays)",
+      "density_kg_per_m3": 920,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-004",
+      "product_family": "Fresh_Food",
+      "description": "Frozen seafood (IQF fish fillets and shellfish in polybags, master cartons)",
+      "density_kg_per_m3": 750,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-005",
+      "product_family": "Fresh_Food",
+      "description": "Fresh dairy (pasteurised milk cartons, cream, yoghurt tubs on shelving)",
+      "density_kg_per_m3": 600,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-006",
+      "product_family": "Fresh_Food",
+      "description": "Chilled beverages (juice, cold-brew, kombucha in PET/glass, refrigerated)",
+      "density_kg_per_m3": 680,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-007",
+      "product_family": "Fresh_Food",
+      "description": "Fresh flowers (cut stems in water-retaining packaging, high air-void ratio)",
+      "density_kg_per_m3": 80,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-008",
+      "product_family": "Fresh_Food",
+      "description": "Live shellfish (oysters, clams, crabs in wet crates, heavy shell mass)",
+      "density_kg_per_m3": 850,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-009",
+      "product_family": "Fresh_Food",
+      "description": "Chilled ready meals (convenience trays with sauce, film-sealed, stacked)",
+      "density_kg_per_m3": 500,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FF-010",
+      "product_family": "Fresh_Food",
+      "description": "Fresh eggs (pulp-tray packs of 30, cased in corrugated, refrigerated)",
+      "density_kg_per_m3": 420,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "FP-001",
+      "product_family": "FMCG_Packaged",
+      "description": "Canned food (tinplate cans: tuna, vegetables, beans, stacked on pallets)",
+      "density_kg_per_m3": 820,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-002",
+      "product_family": "FMCG_Packaged",
+      "description": "Bottled beverages (1-2 L PET and glass bottles in shrink-wrap trays)",
+      "density_kg_per_m3": 700,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-003",
+      "product_family": "FMCG_Packaged",
+      "description": "Packaged snacks (chips, crackers, biscuits — high air content in flexible packaging)",
+      "density_kg_per_m3": 140,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-004",
+      "product_family": "FMCG_Packaged",
+      "description": "Cleaning products (liquid detergents, disinfectants in HDPE bottles, cased)",
+      "density_kg_per_m3": 560,
+      "handling_class": "hazmat"
+    },
+    {
+      "sub_code": "FP-005",
+      "product_family": "FMCG_Packaged",
+      "description": "Personal care (shampoo, body wash, skincare in plastic bottles, cartons)",
+      "density_kg_per_m3": 460,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-006",
+      "product_family": "FMCG_Packaged",
+      "description": "Paper goods (tissue rolls, kitchen towels, sanitary pads — low density bulk)",
+      "density_kg_per_m3": 100,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-007",
+      "product_family": "FMCG_Packaged",
+      "description": "Condiments (sauces, ketchup, soy sauce in glass/PET bottles, heavily cased)",
+      "density_kg_per_m3": 740,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-008",
+      "product_family": "FMCG_Packaged",
+      "description": "Coffee and tea (roasted beans, loose-leaf, sachets in flexible airtight pouches)",
+      "density_kg_per_m3": 280,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-009",
+      "product_family": "FMCG_Packaged",
+      "description": "Alcohol beverages (soju, beer, wine in glass bottles, cased, high glass mass)",
+      "density_kg_per_m3": 780,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "FP-010",
+      "product_family": "FMCG_Packaged",
+      "description": "Pet food (dry kibble in multi-kg bags, wet food cans stacked on pallets)",
+      "density_kg_per_m3": 480,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "PH-001",
+      "product_family": "Pharmaceuticals",
+      "description": "Oral tablets (blister packs in cartons, dense API + excipient compressed tablets)",
+      "density_kg_per_m3": 560,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "PH-002",
+      "product_family": "Pharmaceuticals",
+      "description": "Liquid medicines (syrups, oral solutions in glass/PET amber bottles, padded cases)",
+      "density_kg_per_m3": 640,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "PH-003",
+      "product_family": "Pharmaceuticals",
+      "description": "Biologics frozen (monoclonal antibodies, plasma in cryo-vials, insulated shipper)",
+      "density_kg_per_m3": 200,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "PH-004",
+      "product_family": "Pharmaceuticals",
+      "description": "Vaccines (multidose vials in validated cold-chain secondary packaging, low fill)",
+      "density_kg_per_m3": 180,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "PH-005",
+      "product_family": "Pharmaceuticals",
+      "description": "Medical devices (catheters, drapes, procedure kits — predominantly packaging air)",
+      "density_kg_per_m3": 120,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "PH-006",
+      "product_family": "Pharmaceuticals",
+      "description": "Surgical supplies (sterile packs of gloves, gowns, drapes in corrugated shipper)",
+      "density_kg_per_m3": 160,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "PH-007",
+      "product_family": "Pharmaceuticals",
+      "description": "OTC supplements (vitamin tablets, protein powders in HDPE jars, cased)",
+      "density_kg_per_m3": 400,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "PH-008",
+      "product_family": "Pharmaceuticals",
+      "description": "Controlled substances (high-API tablets, ampoules in tamper-evident security boxes)",
+      "density_kg_per_m3": 600,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "PH-009",
+      "product_family": "Pharmaceuticals",
+      "description": "Diagnostic kits (test reagent cartridges, PCR kits in insulated foam trays)",
+      "density_kg_per_m3": 260,
+      "handling_class": "cold"
+    },
+    {
+      "sub_code": "PH-010",
+      "product_family": "Pharmaceuticals",
+      "description": "Infusion bags (IV saline, dextrose, amino acid solutions in overwrap pouches)",
+      "density_kg_per_m3": 840,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "IM-001",
+      "product_family": "Industrial_Materials",
+      "description": "Steel coils (hot-rolled carbon steel coils, bare or VCI-wrapped, on wooden skids)",
+      "density_kg_per_m3": 7800,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "IM-002",
+      "product_family": "Industrial_Materials",
+      "description": "Cement bags (50 kg multi-wall paper bags on shrink-wrapped pallets)",
+      "density_kg_per_m3": 1400,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "IM-003",
+      "product_family": "Industrial_Materials",
+      "description": "Chemical drums (200 L steel drums of industrial solvents, acids, or bases)",
+      "density_kg_per_m3": 900,
+      "handling_class": "hazmat"
+    },
+    {
+      "sub_code": "IM-004",
+      "product_family": "Industrial_Materials",
+      "description": "Plastic pellets (HDPE/PP resin pellets in 25 kg woven bags on pallets)",
+      "density_kg_per_m3": 600,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "IM-005",
+      "product_family": "Industrial_Materials",
+      "description": "Aluminum sheets (1-4 mm flat rolled sheets interleaved with paper, bundled)",
+      "density_kg_per_m3": 2700,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "IM-006",
+      "product_family": "Industrial_Materials",
+      "description": "Copper wire (electrical grade coils and spools, high intrinsic density)",
+      "density_kg_per_m3": 8900,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "IM-007",
+      "product_family": "Industrial_Materials",
+      "description": "Construction aggregates (crushed gravel and sand in 1-tonne bulk bags or tipper)",
+      "density_kg_per_m3": 1600,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "IM-008",
+      "product_family": "Industrial_Materials",
+      "description": "Industrial gases (compressed nitrogen, oxygen, argon in high-pressure cylinders)",
+      "density_kg_per_m3": 200,
+      "handling_class": "hazmat"
+    },
+    {
+      "sub_code": "IM-009",
+      "product_family": "Industrial_Materials",
+      "description": "Rubber bales (natural rubber RSS grades in ~33 kg slabs, stacked on pallets)",
+      "density_kg_per_m3": 1050,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "IM-010",
+      "product_family": "Industrial_Materials",
+      "description": "Glass panels (tempered float glass sheets in A-frames with foam edge protection)",
+      "density_kg_per_m3": 2500,
+      "handling_class": "bulk"
+    },
+    {
+      "sub_code": "DE-001",
+      "product_family": "Durables_Electronics",
+      "description": "Smartphones (retail cartons with accessories, padded in master shipper cartons)",
+      "density_kg_per_m3": 320,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "DE-002",
+      "product_family": "Durables_Electronics",
+      "description": "Laptops and computers (foam-protected retail boxes in palletised master cartons)",
+      "density_kg_per_m3": 200,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "DE-003",
+      "product_family": "Durables_Electronics",
+      "description": "Home appliances (washing machines, refrigerators — heavy compressor and drum mass)",
+      "density_kg_per_m3": 300,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "DE-004",
+      "product_family": "Durables_Electronics",
+      "description": "TVs and monitors (flat-panel screens with polystyrene corners in retail cartons)",
+      "density_kg_per_m3": 120,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "DE-005",
+      "product_family": "Durables_Electronics",
+      "description": "Audio equipment (speakers, receivers, headphones in foam-padded cartons)",
+      "density_kg_per_m3": 220,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "DE-006",
+      "product_family": "Durables_Electronics",
+      "description": "Kitchen appliances (air fryers, microwaves, blenders in corrugated retail cartons)",
+      "density_kg_per_m3": 260,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "DE-007",
+      "product_family": "Durables_Electronics",
+      "description": "Power tools (drills, grinders, saws in plastic shell cases packed in master cartons)",
+      "density_kg_per_m3": 380,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "DE-008",
+      "product_family": "Durables_Electronics",
+      "description": "Cameras and optics (DSLR, mirrorless, lenses in protective foam-insert cartons)",
+      "density_kg_per_m3": 280,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "DE-009",
+      "product_family": "Durables_Electronics",
+      "description": "Gaming consoles (console plus controllers in branded retail box, master packed)",
+      "density_kg_per_m3": 240,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "DE-010",
+      "product_family": "Durables_Electronics",
+      "description": "Automotive electronics (dashcams, ECUs, in-vehicle units in padded retail cartons)",
+      "density_kg_per_m3": 360,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "EM-001",
+      "product_family": "Ecommerce_Misc",
+      "description": "Apparel and footwear (garments in poly-bags, shoes in shoe boxes, low density)",
+      "density_kg_per_m3": 160,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-002",
+      "product_family": "Ecommerce_Misc",
+      "description": "Books and stationery (paperback/hardcover books, office supplies, cased on pallets)",
+      "density_kg_per_m3": 700,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-003",
+      "product_family": "Ecommerce_Misc",
+      "description": "Toys and games (board games, action figures, plush — high packaging-air ratio)",
+      "density_kg_per_m3": 130,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-004",
+      "product_family": "Ecommerce_Misc",
+      "description": "Sports equipment (fitness gear, rackets, helmets — varied shapes with air gaps)",
+      "density_kg_per_m3": 200,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-005",
+      "product_family": "Ecommerce_Misc",
+      "description": "Home decor (candles, picture frames, cushions, lamps — fragile mixed assortment)",
+      "density_kg_per_m3": 180,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-006",
+      "product_family": "Ecommerce_Misc",
+      "description": "Beauty and cosmetics (skincare sets, makeup palettes in retail gift boxes)",
+      "density_kg_per_m3": 360,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-007",
+      "product_family": "Ecommerce_Misc",
+      "description": "Jewellery and accessories (rings, necklaces, watches in padded presentation boxes)",
+      "density_kg_per_m3": 500,
+      "handling_class": "secure"
+    },
+    {
+      "sub_code": "EM-008",
+      "product_family": "Ecommerce_Misc",
+      "description": "Luggage and bags (suitcases, backpacks, handbags — hollow rigid/soft shell items)",
+      "density_kg_per_m3": 110,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-009",
+      "product_family": "Ecommerce_Misc",
+      "description": "Baby products (strollers, car seats, formula tins, nappies — varied density mix)",
+      "density_kg_per_m3": 240,
+      "handling_class": "standard"
+    },
+    {
+      "sub_code": "EM-010",
+      "product_family": "Ecommerce_Misc",
+      "description": "General merchandise (mixed SKU parcels, uncategorised e-commerce fulfilment units)",
+      "density_kg_per_m3": 200,
+      "handling_class": "standard"
+    }
+  ]
+}

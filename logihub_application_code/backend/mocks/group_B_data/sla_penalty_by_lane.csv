@@ -1,4 +1,13 @@
-lane_id,penalty_usd
-Seoul-Incheon,212.56
-Busan-Gwangju,201.06
-Daegu-Daejeon,102.03
+lane_id,penalty_usd,product_family,company_size_weight_small,company_size_weight_mid,company_size_weight_large
+Seoul-Incheon,212.56,Durables_Electronics,0.6,1.0,2.0
+Seoul-Busan,198.40,Industrial_Materials,0.6,1.0,2.0
+Seoul-Daegu,175.20,FMCG_Packaged,0.6,1.0,2.0
+Busan-Gwangju,201.06,Industrial_Materials,0.6,1.0,2.0
+Daegu-Daejeon,102.03,FMCG_Packaged,0.6,1.0,2.0
+Gyeonggi-Busan,220.50,Industrial_Materials,0.6,1.0,2.0
+Incheon-Busan,215.80,Durables_Electronics,0.6,1.0,2.0
+Gwangju-Seoul,188.75,Fresh_Food,0.6,1.0,2.5
+Seoul-Jeju,310.00,Fresh_Food,0.6,1.0,2.5
+Busan-Daegu,135.60,Industrial_Materials,0.6,1.0,2.0
+Gyeonggi-Daejeon,145.90,Pharmaceuticals,0.6,1.0,3.0
+Seoul-Gyeonggi,95.20,Ecommerce_Misc,0.6,1.0,2.0

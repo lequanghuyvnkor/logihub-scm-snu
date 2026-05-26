@@ -5,80 +5,142 @@
     "months": ["2023-01"],
     "affected_product_families": ["Ecommerce_Misc"],
     "affected_hubs": ["GG_METRO", "BS_PORT"],
-    "risk": "Last-mile delivery delays and SLA breach risk during M01 parcel-volume surge",
+    "seasonal_index": {"Ecommerce_Misc": 1.05},
+    "demand_spike_note": "Post-Lunar-New-Year online shopping recovery; parcel volume surges as consumers process gifted gift-cards into purchases.",
+    "risk": "Last-mile delivery delays and SLA breach during M01 parcel-volume surge",
     "recommended_actions": [
       "Add temporary 3PL contracts for last-mile delivery",
       "Shift handling staff +20% during the event window",
       "Stage parcels closer to demand centroids",
       "Scale last-mile rider/courier pools for the window"
-    ]
+    ],
+    "mid2_reference": "Post-Seollal online rebound — consumers purchase online after receiving holiday cash gifts"
   },
   {
     "event_id": "E2",
+    "event_name": "M01-M02_Fresh_Food_peak_window",
+    "months": ["2023-01", "2023-02"],
+    "affected_product_families": ["Fresh_Food", "FMCG_Packaged"],
+    "affected_hubs": ["SJ_SECURE", "DJ_CENTRAL", "GG_METRO"],
+    "seasonal_index": {"Fresh_Food": 1.12, "FMCG_Packaged": 1.08},
+    "demand_spike_note": "Seollal (Lunar New Year) gift-set season. MID 2: gift purchases concentrated in the final 1 week before the holiday. Seollal 2026: Feb 17 (holiday Feb 16-18). Cold-chain gift-sets (premium seafood, Hanwoo beef, health supplements) surge. FMCG gift-boxes (Spam, tuna, cooking oil) at DJ_CENTRAL.",
+    "risk": "Cold-chain capacity overflow and Seollal gift-set SLA breach if pre-positioning delayed beyond D-14",
+    "recommended_actions": [
+      "Pre-position cold-chain gift-set inventory at SJ_SECURE 2 weeks before Seollal (D-14 cutoff)",
+      "Activate DJ_CENTRAL overflow for FMCG gift-sets (Spam/tuna/laver gift-boxes)",
+      "Increase cold-dock staffing at SJ_SECURE +30% in final week before holiday",
+      "Coordinate inbound from CJ Freshway, Sajo on D-14 cutoff",
+      "Stage last-mile cold vehicles at GG_METRO for Seoul/Gyeonggi delivery surge"
+    ],
+    "mid2_reference": "Seollal gift purchase concentrated final 1 week before holiday (Rural Development Administration survey data cited in MID 2)"
+  },
+  {
+    "event_id": "E3",
     "event_name": "M02-M03_Durables_Electronics_peak_window",
     "months": ["2023-02", "2023-03"],
     "affected_product_families": ["Durables_Electronics"],
     "affected_hubs": ["GG_METRO", "IC_AIRPORT"],
-    "risk": "Capacity overflow at affected hubs during M02-M03 high-velocity launch wave",
+    "seasonal_index": {"Durables_Electronics": 0.88},
+    "capacity_gap_tons": {"GG_METRO": 2400},
+    "demand_spike_note": "Spring product launch season — Samsung Galaxy and LG flagship launch window (Feb-Mar). IC_AIRPORT express import for launch inventory. Narrow-window capacity stress despite lower seasonal index. Capacity gap GG_METRO M02=2400 tons.",
+    "risk": "Capacity overflow at IC_AIRPORT and GG_METRO during narrow M02-M03 launch wave",
     "recommended_actions": [
-      "Pre-position 30% inventory 2 weeks early",
-      "Activate flex capacity at affected hubs",
-      "Negotiate temporary 3PL overflow contracts",
+      "Pre-position 30% launch inventory 2 weeks before release date",
+      "Activate flex capacity at IC_AIRPORT for import clearance surge",
+      "Add 3PL overflow contract at GG_METRO (gap 2400 tons)",
       "Coordinate inbound with manufacturer release calendar",
-      "Add 3PL overflow contract at GG_METRO (gap ≈ 2400 tons)"
-    ]
+      "Negotiate temporary 3PL overflow contracts"
+    ],
+    "mid2_reference": "MID 2: Spring new product launch season Feb-Mar is primary window for major Korean OEM electronics releases"
   },
   {
-    "event_id": "E3",
+    "event_id": "E4",
     "event_name": "M07-M08_Industrial_Materials_peak_window",
     "months": ["2023-07", "2023-08"],
     "affected_product_families": ["Industrial_Materials"],
     "affected_hubs": ["BS_PORT", "GW_BULKY"],
-    "risk": "Storage shortage for bulky inventory during M07-M08 bulky storage-intensive flow",
+    "seasonal_index": {"Industrial_Materials": 1.00, "overall": 1.06},
+    "capacity_gap_tons": {"BS_PORT_M07": 1800, "BS_PORT_M08": 1900, "GW_BULKY": 800},
+    "demand_spike_note": "Summer construction and heavy industry procurement peak. POSCO, Hyundai HI, shipbuilding yards increase steel/materials orders for Q3 delivery. Capacity gaps: BS_PORT M07=1800t, M08=1900t; GW_BULKY 800t.",
+    "risk": "Storage shortage for bulky inventory during M07-M08 storage-intensive industrial flow",
     "recommended_actions": [
-      "Lease overflow yard within 30 km of the affected hub",
-      "Cross-dock directly from port / supplier when possible",
-      "Reduce safety stock days for slow-moving SKUs",
-      "Pre-clear floor space at receiving hubs 2 weeks ahead"
-    ]
-  },
-  {
-    "event_id": "E4",
-    "event_name": "M09_FMCG_Packaged_peak_window",
-    "months": ["2023-09"],
-    "affected_product_families": ["FMCG_Packaged"],
-    "affected_hubs": ["GG_METRO", "DJ_CENTRAL"],
-    "risk": "General demand spike requiring flex operations during M09 mixed cargo seasonal swing",
-    "recommended_actions": [
-      "Increase inbound receiving slot capacity by 25%",
-      "Pre-build picking waves the night before"
-    ]
+      "Lease overflow yard within 30km of BS_PORT (gap 1800-1900 tons)",
+      "Cross-dock directly from vessel to buyer when possible",
+      "Reduce safety stock days for slow-moving Industrial_Materials SKUs",
+      "Pre-clear floor space at GW_BULKY 2 weeks ahead of peak",
+      "Coordinate vessel arrival with POSCO/Hyundai procurement calendar"
+    ],
+    "mid2_reference": "MID 2: Summer construction season drives Industrial_Materials procurement July-August; seasonal index confirms M07-M08 peak corridor"
   },
   {
     "event_id": "E5",
-    "event_name": "M11_FMCG_Packaged_peak_window",
-    "months": ["2023-11"],
-    "affected_product_families": ["FMCG_Packaged"],
-    "affected_hubs": ["GG_METRO", "BS_PORT", "DJ_CENTRAL"],
-    "risk": "General demand spike requiring flex operations during M11 finished-goods replenishment cycle",
+    "event_name": "M09-M10_Fresh_Food_FMCG_peak_window",
+    "months": ["2023-09", "2023-10"],
+    "affected_product_families": ["Fresh_Food", "FMCG_Packaged"],
+    "affected_hubs": ["GG_METRO", "DJ_CENTRAL", "BS_PORT"],
+    "seasonal_index": {"Fresh_Food": 1.15, "FMCG_Packaged": 1.12},
+    "demand_spike_note": "Chuseok (Korean Thanksgiving) — highest Fresh_Food seasonal index of year (1.15). MID 2: 45.3% of gift-set purchases occur in the final 1 week before Chuseok, 24.4% two weeks before. Chuseok 2025: Oct 6 (holiday Oct 5-8). Jesa food demand: premium beef, seafood, songpyeon, premium fruit. FMCG gift-set surge (Spam, laver, cooking oil sets).",
+    "risk": "Fresh_Food cold-chain SLA breach in final week before Chuseok; FMCG gift-set stockout at DJ_CENTRAL",
     "recommended_actions": [
-      "Increase inbound receiving slot capacity by 25%",
-      "Pre-build picking waves the night before",
-      "Sync inbound receiving slots with downstream PO calendar"
-    ]
+      "Begin cold-chain inventory build at SJ_SECURE and GG_METRO from D-21",
+      "Allocate dedicated Chuseok gift-set pick lane at DJ_CENTRAL from D-14",
+      "Increase receiving slot capacity at GG_METRO +30% for M09 peak",
+      "Pre-negotiate 3PL cold carrier surge capacity for final-week delivery",
+      "Sync FMCG inbound with manufacturers on D-14 cutoff (45.3% buy in final week per KAMIS survey)"
+    ],
+    "mid2_reference": "MID 2: Chuseok 45.3% gift-set purchases in final week before holiday (KAMIS survey). Fresh_Food seasonal index M09=1.15 — highest of year."
   },
   {
     "event_id": "E6",
-    "event_name": "M12_Durables_Electronics_peak_window",
-    "months": ["2023-12"],
-    "affected_product_families": ["Durables_Electronics"],
-    "affected_hubs": ["SJ_SECURE", "IC_AIRPORT"],
-    "risk": "Elevated theft / loss risk on high-value goods during M12 high-value secure shipment surge",
+    "event_name": "M11_FMCG_Packaged_peak_window",
+    "months": ["2023-11"],
+    "affected_product_families": ["FMCG_Packaged", "Ecommerce_Misc"],
+    "affected_hubs": ["GG_METRO", "BS_PORT", "DJ_CENTRAL"],
+    "seasonal_index": {"FMCG_Packaged": 0.94, "Ecommerce_Misc": 0.98},
+    "capacity_gap_tons": {"GG_METRO": 2000},
+    "demand_spike_note": "November mega-sale corridor — NOT a single day. MID 2 exact dates: Korea Sale Festa Nov 9-30 (some discounts Nov 1); Gmarket Big Smile Day Nov 1-10; 11Street Grand 11th Nov 1-11; Lotte Super L.Day Oct 28-Nov 6; Coupang Black Friday to Nov 17. Extended 4-week staggered wave with coupon releases and delivery cutoffs. GG_METRO capacity gap M11=2000 tons.",
+    "risk": "Extended demand surge requiring flex ops across 4-week M11 corridor; SLA pressure from competing promotions",
     "recommended_actions": [
-      "Route shipments through secure_node hubs only",
-      "Increase guarded transit checkpoints",
-      "Add insurance rider for the event window",
-      "Audit chain of custody through secure_node hubs"
-    ]
+      "Increase inbound receiving slot capacity +25% starting Oct 28 (Lotte promo start)",
+      "Pre-build picking waves the night before each promo launch (Nov 1, 9, 11 key dates)",
+      "Add 3PL overflow at GG_METRO for 2000-ton capacity gap",
+      "Sync inbound receiving with downstream PO calendar for each retailer wave",
+      "Staff flex +25% at DJ_CENTRAL for nationwide relay surge Nov 9-17"
+    ],
+    "mid2_reference": "MID 2 exact dates: Korea Sale Festa Nov 9-30; Gmarket Big Smile Day Nov 1-10; 11Street Grand 11th Nov 1-11; Lotte Super L.Day Oct 28-Nov 6; Coupang Black Friday to Nov 17"
+  },
+  {
+    "event_id": "E7",
+    "event_name": "M11-M12_Durables_Electronics_peak_window",
+    "months": ["2023-11", "2023-12"],
+    "affected_product_families": ["Durables_Electronics"],
+    "affected_hubs": ["SJ_SECURE", "IC_AIRPORT", "GG_METRO"],
+    "seasonal_index": {"Durables_Electronics": 1.08},
+    "demand_spike_note": "Q4 Durables peak — Samsung/LG year-end appliance promotions, Black Friday electronics, Coupang electronics Nov promo. Durables seasonal index M11=1.08 highest of year. High-value goods: elevated theft/loss risk. Capacity gap overlaps with FMCG surge at GG_METRO.",
+    "risk": "Elevated theft/loss risk on high-value electronics; dual-peak overlap with FMCG at GG_METRO",
+    "recommended_actions": [
+      "Route high-value electronics (>USD 500/unit) through SJ_SECURE only",
+      "Increase guarded transit checkpoints on Seoul-Incheon-Gyeonggi corridor",
+      "Add cargo insurance rider for the M11-M12 window",
+      "Separate electronics pick-and-pack from FMCG at GG_METRO",
+      "Pre-position Q4 electronics at IC_AIRPORT from late October"
+    ],
+    "mid2_reference": "MID 2: November mega-sale drives Durables_Electronics peak (seasonal index 1.08). Korea Sale Festa appliance discounts begin Nov 1."
+  },
+  {
+    "event_id": "E8",
+    "event_name": "M12_Fresh_Food_peak_window",
+    "months": ["2023-12"],
+    "affected_product_families": ["Fresh_Food"],
+    "affected_hubs": ["SJ_SECURE", "GG_METRO"],
+    "seasonal_index": {"Fresh_Food": 0.67},
+    "demand_spike_note": "Year-end premium food gifting — Korean corporate gift culture drives high-value cold-chain shipments (premium Hanwoo beef, seafood hampers, health supplements) in late December. Aggregate index dips but premium SKU value spikes significantly.",
+    "risk": "Cold-chain capacity constraint for premium year-end food gifts; SJ_SECURE throughput limit",
+    "recommended_actions": [
+      "Reserve 20% cold-chain capacity at SJ_SECURE for premium fresh gifting from Dec 15",
+      "Coordinate with Hanwoo/seafood premium suppliers for Dec 20-25 delivery window",
+      "Add express cold-vehicle fleet at GG_METRO for B2C premium delivery"
+    ],
+    "mid2_reference": "MID 2: Year-end Korean corporate gift culture — premium fresh food hampers are standard B2B gifting distinct from Chuseok/Seollal mass-market gift-sets."
   }
 ]

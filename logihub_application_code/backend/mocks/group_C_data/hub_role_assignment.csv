@@ -1,7 +1,7 @@
-hub_id,role
-GG_METRO,metro_fulfillment
-BS_PORT,regional_hub
-DJ_CENTRAL,regional_hub
-IC_AIRPORT,regional_hub
-GW_BULKY,regional_hub
-SJ_SECURE,regional_hub
+hub_id,role,role_description,dominant_product_family,secondary_product_family,annual_volume_tons,capacity_tons,strategic_rationale,taxonomy_type
+GG_METRO,Metro,High-velocity urban fulfillment hub serving Seoul-Gyeonggi metro corridor,Ecommerce_Misc,Durables_Electronics,181125288.15,10009.5,"Serves Seoul (R01) + Gyeonggi (R09) — Korea's two largest ecommerce regions. Same-day and next-day last-mile anchor. Gangwon Fresh_Food (R10) relay inbound. Peak M01-M02 and M11 require 3PL overflow contract.",METRO
+BS_PORT,Southern,Southern port hub for bulk throughput and inter-regional relay via sea leg,Industrial_Materials,FMCG_Packaged,154381946.98,25358.56,"Serves Busan (R02) + Ulsan spare_parts (R07) + Gyeongnam (R16) + Jeju sea-leg terminus (R17). Korea's primary seaport gateway for export-bound Industrial_Materials and import FMCG. Summer M07-M08 Industrial peak requires overflow yard.",PORT
+IC_AIRPORT,Launch,Express product launch and import-clearance hub for time-sensitive electronics,Durables_Electronics,Ecommerce_Misc,97044938.8,12107.35,"Serves Incheon (R04) + Chungbuk (R11) + Chungnam (R12) — Samsung/LG/SK Hynix launch corridor. Airport adjacency enables narrow-window release events and express import. Peak M02-M03 launch season requires 2-week pre-positioning.",AIRPORT
+GW_BULKY,Bulky,Bulk and large-footprint goods hub for heavy industry and white goods corridor,Industrial_Materials,Durables_Electronics,123689466.06,11503.87,"Serves Gwangju (R05) + Jeonnam (R14) + Gyeongbuk (R15) — LG appliances + POSCO steel + Samsung Gumi cluster. Open-yard storage, crane handling, floor-space intensive. Summer M07-M08 Industrial peak; cross-dock from port viable.",BULKY
+SJ_SECURE,Secure,Access-controlled secure node for high-value and regulated goods,Pharmaceuticals,Durables_Electronics,14849332.62,33230.29,"Serves Daegu (R03) pharma cluster + Sejong (R08) government procurement. MFDS-compliant temperature-controlled storage. Handles biologics, controlled substances, high-value electronics security storage. Underutilised at 55% — reroute pharma from GG_METRO.",SECURE
+DJ_CENTRAL,Central,Mid-country ambient redistribution hub for nationwide FMCG relay,FMCG_Packaged,Ecommerce_Misc,22178936.31,12801.19,"Serves Daejeon (R06) + Jeonbuk (R13) — central Korea FMCG finished-goods relay. Korea's geographic midpoint enables nationwide next-day ambient distribution. Healthy at 72.4% utilisation. Chuseok M09 FMCG gift-set spike preparation required.",CENTRAL

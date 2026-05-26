@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "version": "1.0",
+    "baseline_scenario": "S0",
+    "recommended_scenario": "S3",
+    "total_phases": 4,
+    "total_timeline_months": 12
+  },
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Stabilize & Diagnose",
+      "timeline": "Month 1-2",
+      "focus": "Quick wins and data validation before any capex commit",
+      "actions": [
+        "Lock the 6 cost components in production config and validate against 1 quarter of pilot enterprise data",
+        "Close GB_OVERFLOW sublease or redirect to 3PL; eliminate idle fixed cost (~$42K/yr)",
+        "Reroute Pharmaceuticals/premium Fresh_Food from GG_METRO to SJ_SECURE (currently 55% utilized)",
+        "Establish hub_role rubric with operations team; align on 6-role taxonomy",
+        "Deploy network_risk_report monitoring — flag GG_METRO and IC_AIRPORT overload weekly"
+      ],
+      "owner": "Engineering + Ops",
+      "expected_impact": "SJ_SECURE utilization: 55% → 70%. GG_METRO peak relief: -5%. GB_OVERFLOW fixed cost eliminated.",
+      "capex_usd": 0,
+      "opex_delta_usd": -42000,
+      "risk": "Low — no structural changes; data validation may reveal proxy assumptions diverging from real network"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Activate Southern Relay",
+      "timeline": "Month 3-4",
+      "focus": "Reroute Jeju and southern flows; eliminate BS_PORT peak overload",
+      "actions": [
+        "Activate GW_BULKY as Southern relay hub (lease 60k m2 yard, 6-month contract)",
+        "Reroute Jeju and Jeonnam flows from BS_PORT to GW_BULKY → BS_PORT ferry relay",
+        "Negotiate 3PL last-mile contract for Jeju island delivery (dual-source: sea + air)",
+        "Deploy US_CROSSDOCK for Industrial_Materials sort-and-forward (Ulsan/Gyeongnam flows)",
+        "Update seasonal_playbook E4 actions for M07-M08 peak with new routing"
+      ],
+      "owner": "Operations",
+      "expected_impact": "Jeju SLA violations: 42.5% → ~18%. BS_PORT peak utilization: 98% → 78%. Industrial_Materials summer gap closed.",
+      "capex_usd": 85000,
+      "opex_delta_usd": -120000,
+      "risk": "Medium — GW_BULKY lease availability and cost subject to Gwangnam real estate market"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Stand Up Secure & Launch Nodes",
+      "timeline": "Month 5-6",
+      "focus": "Activate IC_AIRPORT launch capability and SJ_SECURE at full capacity",
+      "actions": [
+        "Activate IC_AIRPORT as dedicated Launch Hub for Durables_Electronics Q4 prep",
+        "Upgrade SJ_SECURE security protocol: add 24h guard, temp log, MFDS audit-ready",
+        "Migrate 30% of Gyeongbuk/Gyeongnam Durables overflow from GG_METRO to IC_AIRPORT",
+        "Pre-position M11 inventory at IC_AIRPORT from October (per seasonal_playbook E7)",
+        "Stand up seasonal_playbook automation: trigger capacity alerts D-14 before each peak event"
+      ],
+      "owner": "Operations + Security",
+      "expected_impact": "GG_METRO peak utilization: 110% → 85%. IC_AIRPORT utilized for launch flows. M11-M12 high-value theft risk mitigated.",
+      "capex_usd": 57000,
+      "opex_delta_usd": -95000,
+      "risk": "Low-Medium — IC_AIRPORT lease expansion subject to IIAC approval; security upgrade timeline 6-8 weeks"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Optimize & Scale",
+      "timeline": "Month 7-12",
+      "focus": "Full S3 network live; transition from proxy to production engine",
+      "actions": [
+        "Run engine quarterly on real shipment data; retire proxy assumptions one component at a time",
+        "Transition seasonal_playbook from heuristic index to STL decomposition on 2-3yr shipment history",
+        "Replace classifier 17-rule heuristic with SKU master data mapping (requires enterprise data pilot)",
+        "Plan expansion: evaluate 1-2 candidate hubs based on demand forecast (Chungnam Samsung corridor)",
+        "Commission LogiHub Engine v2 on enterprise data; prepare whitepaper for pilot customer"
+      ],
+      "owner": "Engineering + Strategy",
+      "expected_impact": "Engine moves from proxy to production mode. Annual saving validated against pilot data. Full $565K/yr saving realized.",
+      "capex_usd": 0,
+      "opex_delta_usd": -308473,
+      "risk": "Medium-High — enterprise data acquisition requires NDA and IT integration; SKU master data quality varies"
+    }
+  ],
+  "summary": {
+    "total_capex_usd": 142000,
+    "total_annual_opex_saving_usd": 565473,
+    "payback_months": 3.0,
+    "net_first_year_saving_usd": 423473,
+    "service_level_trajectory": "S0=91.52% → P2 end ~88% (transition dip) → P4 end ~95% (full S3)"
+  }
+}

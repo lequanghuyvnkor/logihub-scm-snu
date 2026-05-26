@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "Product-Warehouse compatibility matrix for LogiHub Engine C. Score 0=incompatible, 1=possible, 2=suitable, 3=optimal.",
+    "product_families": ["Fresh_Food", "FMCG_Packaged", "Pharmaceuticals", "Industrial_Materials", "Durables_Electronics", "Ecommerce_Misc"],
+    "warehouse_types": [
+      {"type_id": "METRO",     "example_hub": "GG_METRO",    "description": "High-velocity urban fulfillment, SKU-dense, last-mile"},
+      {"type_id": "PORT",      "example_hub": "BS_PORT",     "description": "Bulk throughput, import/export gateway, sea-leg origin"},
+      {"type_id": "CENTRAL",   "example_hub": "DJ_CENTRAL",  "description": "Mid-country redistribution, ambient storage, FMCG relay"},
+      {"type_id": "AIRPORT",   "example_hub": "IC_AIRPORT",  "description": "Express, time-sensitive, import-clearance, product launch"},
+      {"type_id": "BULKY",     "example_hub": "GW_BULKY",    "description": "Large footprint, low SKU density, floor-space intensive"},
+      {"type_id": "SECURE",    "example_hub": "SJ_SECURE",   "description": "High-value, access-controlled, temperature-controlled"},
+      {"type_id": "CROSSDOCK", "example_hub": "US_CROSSDOCK","description": "Pass-through node, no storage, sort-and-forward"}
+    ]
+  },
+  "matrix": [
+    {
+      "product_family": "Fresh_Food",
+      "primary_constraint": "temperature_control",
+      "scores": {
+        "METRO":     {"score": 2, "rationale": "Urban cold-chain last-mile viable; requires refrigerated dock"},
+        "PORT":      {"score": 2, "rationale": "Export cold-chain gateway; MAFRA-compliant staging needed"},
+        "CENTRAL":   {"score": 1, "rationale": "Ambient hub; viable only for short-dwell non-perishables"},
+        "AIRPORT":   {"score": 2, "rationale": "Express export of premium fresh (e.g. strawberries, sashimi); high cost"},
+        "BULKY":     {"score": 1, "rationale": "Low temp-control capability; only for bulk produce with low spoilage risk"},
+        "SECURE":    {"score": 3, "rationale": "OPTIMAL: full cold-chain, MAFRA-compliant temp log, biologics co-location"},
+        "CROSSDOCK": {"score": 2, "rationale": "Pre-sorted fresh to retail DC; acceptable if dwell < 4h"}
+      },
+      "recommended_primary": "SECURE",
+      "recommended_secondary": "METRO",
+      "mid1_note": "Fresh_Food large threshold KRW 800bn — logistics complexity high early due to spoilage and cold-chain"
+    },
+    {
+      "product_family": "FMCG_Packaged",
+      "primary_constraint": "throughput_velocity",
+      "scores": {
+        "METRO":     {"score": 2, "rationale": "High-SKU pick-and-pack; viable for urban replenishment"},
+        "PORT":      {"score": 2, "rationale": "Import FMCG staging and bonded storage viable"},
+        "CENTRAL":   {"score": 3, "rationale": "OPTIMAL: ambient, nationwide relay, FMCG natural fit for central cross-dock relay"},
+        "AIRPORT":   {"score": 1, "rationale": "Cost-inefficient for ambient goods unless ultra-premium"},
+        "BULKY":     {"score": 1, "rationale": "Overkill footprint for FMCG; low efficiency"},
+        "SECURE":    {"score": 0, "rationale": "Secure node capacity wasted on ambient FMCG"},
+        "CROSSDOCK": {"score": 3, "rationale": "OPTIMAL: ambient FMCG high-velocity cross-dock is standard practice"}
+      },
+      "recommended_primary": "CENTRAL",
+      "recommended_secondary": "CROSSDOCK",
+      "mid1_note": "FMCG_Packaged large threshold KRW 1.5tn — shelf-stable, 3PL-compatible, no universal cold-chain"
+    },
+    {
+      "product_family": "Pharmaceuticals",
+      "primary_constraint": "regulatory_compliance",
+      "scores": {
+        "METRO":     {"score": 1, "rationale": "Urban pharmacy delivery viable; MFDS compliance overhead"},
+        "PORT":      {"score": 1, "rationale": "Import bio-pharma staging; requires MFDS bonded area"},
+        "CENTRAL":   {"score": 1, "rationale": "Ambient drugs possible; biologics prohibited without temp control"},
+        "AIRPORT":   {"score": 3, "rationale": "OPTIMAL: express biologics import, cold-chain airside, MFDS inspection co-located"},
+        "BULKY":     {"score": 0, "rationale": "Incompatible: no temp control, security inadequate for MFDS"},
+        "SECURE":    {"score": 3, "rationale": "OPTIMAL: MFDS-compliant temp control, access log, 24h security for biologics"},
+        "CROSSDOCK": {"score": 0, "rationale": "Chain-of-custody breaks at crossdock — non-compliant for MFDS controlled substances"}
+      },
+      "recommended_primary": "SECURE",
+      "recommended_secondary": "AIRPORT",
+      "mid1_note": "Pharmaceuticals large threshold KRW 1.2tn — MFDS biologics controls impose logistics intensity early"
+    },
+    {
+      "product_family": "Industrial_Materials",
+      "primary_constraint": "floor_space_and_bulk_handling",
+      "scores": {
+        "METRO":     {"score": 0, "rationale": "Urban land cost prohibitive for bulk; dock height mismatch"},
+        "PORT":      {"score": 3, "rationale": "OPTIMAL: bulk vessel unload, open-yard storage, direct B2B dispatch"},
+        "CENTRAL":   {"score": 1, "rationale": "Possible for finished steel/profiles; inefficient for raw bulk"},
+        "AIRPORT":   {"score": 0, "rationale": "Cost-prohibitive; air freight incompatible with bulk tonnage"},
+        "BULKY":     {"score": 3, "rationale": "OPTIMAL: large floor plate, heavy crane, open yard — designed for this flow"},
+        "SECURE":    {"score": 0, "rationale": "Secure node capacity wasted on low-value bulk"},
+        "CROSSDOCK": {"score": 2, "rationale": "Suitable for break-bulk distribution (e.g. steel profiles to regional sites)"}
+      },
+      "recommended_primary": "BULKY",
+      "recommended_secondary": "PORT",
+      "mid1_note": "Industrial_Materials large threshold KRW 2.0tn — repetitive B2B flows, low SKU, bulk density dominant"
+    },
+    {
+      "product_family": "Durables_Electronics",
+      "primary_constraint": "launch_velocity_and_security",
+      "scores": {
+        "METRO":     {"score": 3, "rationale": "OPTIMAL: high-velocity urban B2C distribution, same-day capable, returns handling"},
+        "PORT":      {"score": 1, "rationale": "Import staging viable; theft risk requires additional security layer"},
+        "CENTRAL":   {"score": 2, "rationale": "Nationwide relay for mid-size appliances; acceptable for non-launch SKUs"},
+        "AIRPORT":   {"score": 3, "rationale": "OPTIMAL: express launch flow, import clearance, narrow-window release event"},
+        "BULKY":     {"score": 2, "rationale": "Large appliances (white goods) viable; electronics need security upgrade"},
+        "SECURE":    {"score": 2, "rationale": "High-value electronics: good for secure storage; but throughput limited"},
+        "CROSSDOCK": {"score": 1, "rationale": "Possible for standard SKUs; not for fragile or launch-critical"}
+      },
+      "recommended_primary": "METRO",
+      "recommended_secondary": "AIRPORT",
+      "mid1_note": "Durables_Electronics large threshold KRW 2.5tn — global sourcing, export orientation, warranty/reverse logistics"
+    },
+    {
+      "product_family": "Ecommerce_Misc",
+      "primary_constraint": "order_line_density_and_returns",
+      "scores": {
+        "METRO":     {"score": 3, "rationale": "OPTIMAL: urban same-day, returns processing, rider/courier pool co-location"},
+        "PORT":      {"score": 2, "rationale": "Import e-commerce (cross-border) staging; growing in Korea"},
+        "CENTRAL":   {"score": 3, "rationale": "OPTIMAL: nationwide parcel relay, split-carton handling, 3PL partnerships"},
+        "AIRPORT":   {"score": 2, "rationale": "Cross-border express e-commerce import; premium tier only"},
+        "BULKY":     {"score": 1, "rationale": "Oversized items (furniture, gym equipment) viable but niche"},
+        "SECURE":    {"score": 0, "rationale": "Over-engineering for general e-commerce; capacity mismatch"},
+        "CROSSDOCK": {"score": 3, "rationale": "OPTIMAL: parcel sort, last-mile inject, returns processing — standard e-comm model"}
+      },
+      "recommended_primary": "METRO",
+      "recommended_secondary": "CROSSDOCK",
+      "mid1_note": "Ecommerce_Misc large threshold KRW 3.0tn — highest threshold because 3PL outsourcing can defer infra intensity"
+    }
+  ]
+}

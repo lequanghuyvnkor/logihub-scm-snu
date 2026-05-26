@@ -1,0 +1,9 @@
+hub_id,risk_type,risk_level,utilization_pct,sla_violation_pct,contributing_factor,recommended_action
+GG_METRO,overload,High,110.5,18.3,"Metro demand spike during Q1 Durables_Electronics peak and M11 FMCG surge","Add 3PL overflow contract; pre-position 30% inventory 2 weeks before M02 and M11 peaks"
+IC_AIRPORT,overload,High,105.8,12.0,"Express launch flows concentrated in narrow window (M02-M03 and M10)","Pre-position inventory 2 weeks early; activate IC_AIRPORT overflow to GG_METRO or SJ_SECURE"
+BS_PORT,watchlist,Medium,98.2,9.5,"Industrial_Materials summer peak strains port capacity (M07-M08)","Lease overflow yard within 30km radius; cross-dock directly from vessel when possible"
+SJ_SECURE,underuse,Low,55.0,2.0,"High-value goods volume below forecast; cold-chain capacity underutilised","Reroute Pharmaceuticals and premium Fresh_Food from GG_METRO to SJ_SECURE"
+US_CROSSDOCK,underuse,Low,38.2,1.0,"Limited adoption since opening; no dedicated product flow assigned","Assign Ecommerce_Misc parcel-sort flows; run 3PL inject operations from this node"
+GB_OVERFLOW,underuse,Low,42.5,1.5,"Seasonal use only; idle 8 months per year; fixed cost not recovered","Consider subleasing idle capacity Jan-Sep; activate only M07-M08 and M11-M12"
+DJ_CENTRAL,healthy,None,72.4,4.0,"Central redistribution operating within nominal band","Monitor FMCG Chuseok M09 spike; prepare flex staffing 2 weeks before holiday"
+GW_BULKY,healthy,None,68.0,3.0,"Bulk Industrial_Materials within capacity","Reserve 15% capacity headroom for M07-M08 Industrial_Materials peak"

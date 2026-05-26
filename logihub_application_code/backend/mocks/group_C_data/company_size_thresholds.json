@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "source": "MID 11 — South Korea Calibrated Company Size Thresholds for Six Logistics Product Groups",
+    "currency": "KRW (primary); USD at fixed research rate KRW 1,350 = USD 1",
+    "basis": "Annual revenue (primary criterion); employee count as secondary guardrail only",
+    "legal_context": "Korean MSS SME framework (sales-based since 2015). These are research classification thresholds for logistics scale, NOT Korean statutory SME or conglomerate definitions.",
+    "version": "1.0"
+  },
+  "thresholds": {
+    "Fresh_Food": {
+      "small": {"krw_bn_max": 80, "usd_m_max": 59, "employee_max": 149},
+      "mid":   {"krw_bn_min": 80,  "krw_bn_max": 800,  "usd_m_min": 59,  "usd_m_max": 593,  "employee_min": 150,  "employee_max": 999},
+      "large": {"krw_bn_min": 800, "usd_m_min": 593, "employee_min": 1000},
+      "rationale": "Lowest large threshold because cold-chain coordination, spoilage risk, and seasonal peaks create national-network complexity early. MAFRA policy priority for low-temperature distribution; Kostat shows ongoing online agri/fishery growth.",
+      "legal_anchor": "MSS C10 food manufacturing ceiling KRW 120bn (context only)",
+      "representative_examples": {
+        "small": "Woodeumji Farm (~KRW 63.7bn, 2025)",
+        "mid":   "Sajo Seafood (KRW 217.4bn)",
+        "large": "CJ Freshway (KRW 3.481tn)"
+      }
+    },
+    "FMCG_Packaged": {
+      "small": {"krw_bn_max": 120, "usd_m_max": 89, "employee_max": 199},
+      "mid":   {"krw_bn_min": 120, "krw_tn_max": 1.5, "usd_m_min": 89,  "usd_bn_max": 1.11, "employee_min": 200,  "employee_max": 1499},
+      "large": {"krw_tn_min": 1.5, "usd_bn_min": 1.11, "employee_min": 1500},
+      "rationale": "Small cutoff anchored to Korean food manufacturing legal context; higher large cutoff because ambient/shelf-stable goods are more compatible with wholesaler and 3PL distribution. No universal cold-chain intensity needed.",
+      "legal_anchor": "MSS C10 food manufacturing ceiling KRW 120bn",
+      "representative_examples": {
+        "small": "Foodnamoo (~KRW 86.8bn, 2025)",
+        "mid":   "Binggrae (KRW 1.4896tn)",
+        "large": "Orion (KRW 3.3324tn)"
+      }
+    },
+    "Pharmaceuticals": {
+      "small": {"krw_bn_max": 120, "usd_m_max": 89, "employee_max": 199},
+      "mid":   {"krw_bn_min": 120, "krw_tn_max": 1.2, "usd_m_min": 89,  "usd_m_max": 889,  "employee_min": 200,  "employee_max": 1499},
+      "large": {"krw_tn_min": 1.2, "usd_m_min": 889, "employee_min": 1500},
+      "rationale": "Lower large cutoff because MFDS storage-and-transport controls (especially biologics) and MFDS guidance impose compliance and temperature-control burdens beyond what revenue alone suggests. Export growth of Korean bio-health adds logistics intensity early.",
+      "legal_anchor": "MSS C21 pharmaceuticals ceiling KRW 80bn (legal); adjusted to KRW 120bn for research classification",
+      "representative_examples": {
+        "small": "CMG Pharmaceutical (~KRW 105.2bn)",
+        "mid":   "Dong-A ST (KRW 745.1bn)",
+        "large": "Celltrion (KRW 4.1625tn)"
+      }
+    },
+    "Industrial_Materials": {
+      "small": {"krw_bn_max": 150, "usd_m_max": 111, "employee_max": 199},
+      "mid":   {"krw_bn_min": 150, "krw_tn_max": 2.0, "usd_m_min": 111, "usd_bn_max": 1.48, "employee_min": 200,  "employee_max": 1999},
+      "large": {"krw_tn_min": 2.0, "usd_bn_min": 1.48, "employee_min": 2000},
+      "rationale": "Higher large threshold because complexity comes from tonnage, plant-warehouse-port coordination, and bulk transport economics rather than dense SKU management. Low-SKU repetitive B2B flows; MOTIE reports meaningful steel-export volumes.",
+      "legal_anchor": "MSS C24 primary metals ceiling KRW 180bn",
+      "representative_examples": {
+        "small": "Daedong Steel (~KRW 119.2bn)",
+        "mid":   "Hanil Cement (KRW 1.4239tn)",
+        "large": "Korea Zinc (KRW 16.5879tn)"
+      }
+    },
+    "Durables_Electronics": {
+      "small": {"krw_bn_max": 250, "usd_m_max": 185, "employee_max": 249},
+      "mid":   {"krw_bn_min": 250, "krw_tn_max": 2.5, "usd_m_min": 185, "usd_bn_max": 1.85, "employee_min": 250,  "employee_max": 2499},
+      "large": {"krw_tn_min": 2.5, "usd_bn_min": 1.85, "employee_min": 2500},
+      "rationale": "High large threshold because Korean electronics logistics is shaped by global sourcing, export orientation, service-parts networks, and reverse logistics — not by high order-line fragmentation like e-commerce. MOTIE ICT export data shows international scale; MSS C26 legal ceiling is already relatively high.",
+      "legal_anchor": "MSS C26 electronics ceiling KRW 150bn (legal context only)",
+      "representative_examples": {
+        "small": "Anam Electronics (~KRW 215.3bn)",
+        "mid":   "Cuckoo Homesys (~KRW 0.8tn)",
+        "large": "LG Electronics (KRW 89.2tn, 2025)"
+      }
+    },
+    "Ecommerce_Misc": {
+      "small": {"krw_bn_max": 100, "usd_m_max": 74, "employee_max": 149},
+      "mid":   {"krw_bn_min": 100, "krw_tn_max": 3.0, "usd_m_min": 74,  "usd_bn_max": 2.22, "employee_min": 150,  "employee_max": 2999},
+      "large": {"krw_tn_min": 3.0, "usd_bn_min": 2.22, "employee_min": 3000},
+      "rationale": "Korea online shopping monthly transactions >KRW 22-24tn; mobile ~77% of orders. Wide mid range because many e-commerce firms scale through 3PL/parcel outsourcing rather than owned infrastructure. Large threshold delayed until multi-trillion-won national-platform scale. KOTI: 3PL expansion reduces logistics costs as e-commerce grows.",
+      "representative_examples": {
+        "small": "09WOMEN/Gongguwoman (~KRW 45.0bn, 2025)",
+        "mid":   "Musinsa (~KRW 1.47tn, 2025 est.)",
+        "large": "Coupang (USD 34.5bn = ~KRW 46.6tn, 2025)"
+      }
+    }
+  },
+  "sla_by_size": {
+    "_note": "SLA tolerance guidance per MID 11 — larger companies have more complex logistics but also more buffer capacity. These are directional guidelines for LogiHub scenario scoring.",
+    "Fresh_Food":          {"small": "24h", "mid": "12h", "large": "6h"},
+    "FMCG_Packaged":       {"small": "48h", "mid": "24h", "large": "12h"},
+    "Pharmaceuticals":     {"small": "24h", "mid": "12h", "large": "4h"},
+    "Industrial_Materials":{"small": "72h", "mid": "48h", "large": "24h"},
+    "Durables_Electronics":{"small": "48h", "mid": "24h", "large": "12h"},
+    "Ecommerce_Misc":      {"small": "48h", "mid": "24h", "large": "12h"}
+  },
+  "bcr_decision_rule": {
+    "source": "docs/10_Luong_San_Pham_Chi_Tiet.md — Section 4 benefit/cost ratio thresholds",
+    "implement_threshold": 2.5,
+    "pilot_range": [1.5, 2.5],
+    "reconsider_below": 1.5,
+    "current_project_bcr": 3.98,
+    "current_project_decision": "IMPLEMENT"
+  }
+}

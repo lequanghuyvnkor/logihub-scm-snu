@@ -6,7 +6,7 @@
     "affected_product_families": ["Ecommerce_Misc"],
     "affected_hubs": ["GG_METRO", "BS_PORT"],
     "seasonal_index": {"Ecommerce_Misc": 1.05},
-    "demand_spike_note": "Post-Lunar-New-Year online shopping recovery; parcel volume surges as consumers process gifted gift-cards into purchases.",
+    "demand_spike_note": "Post-Seollal online rebound: consumers convert holiday cash gifts and gift cards into online purchases. MID 12: Gmarket Seol/Chuseok 'Big Sale' campaigns produce avg +206% sales for participating sellers vs normal periods. Post-Seollal agri-food purchasing recovers within 6-10 days (RDA survey).",
     "risk": "Last-mile delivery delays and SLA breach during M01 parcel-volume surge",
     "recommended_actions": [
       "Add temporary 3PL contracts for last-mile delivery",
@@ -14,7 +14,7 @@
       "Stage parcels closer to demand centroids",
       "Scale last-mile rider/courier pools for the window"
     ],
-    "mid2_reference": "Post-Seollal online rebound — consumers purchase online after receiving holiday cash gifts"
+    "mid2_reference": "Post-Seollal online rebound — Gmarket Seollal Big Sale +206% vs normal (MID 12)"
   },
   {
     "event_id": "E2",
@@ -23,16 +23,18 @@
     "affected_product_families": ["Fresh_Food", "FMCG_Packaged"],
     "affected_hubs": ["SJ_SECURE", "DJ_CENTRAL", "GG_METRO"],
     "seasonal_index": {"Fresh_Food": 1.12, "FMCG_Packaged": 1.08},
-    "demand_spike_note": "Seollal (Lunar New Year) gift-set season. MID 2: gift purchases concentrated in the final 1 week before the holiday. Seollal 2026: Feb 17 (holiday Feb 16-18). Cold-chain gift-sets (premium seafood, Hanwoo beef, health supplements) surge. FMCG gift-boxes (Spam, tuna, cooking oil) at DJ_CENTRAL.",
-    "risk": "Cold-chain capacity overflow and Seollal gift-set SLA breach if pre-positioning delayed beyond D-14",
+    "demand_spike_note": "Seollal (Lunar New Year) gift-set season. MID 12 quantitative signals: E-Mart 2026 fresh Seollal gift-set preorder sales +28% YoY; pork gift sets +59%; one mixed-fruit holiday gift set +142%. RDA survey: Seollal gift buying concentrated in the FINAL 1 WEEK before the holiday (T-1 window). FMCG gift-boxes (Spam, tuna, cooking oil sets) surge at DJ_CENTRAL; cold-chain gift-sets (premium seafood, Hanwoo beef) at SJ_SECURE. Seollal 2026: Feb 17 (holiday Feb 16-18). Post-holiday dip recovers in 6-10 days.",
+    "risk": "Cold-chain capacity overflow and Seollal gift-set SLA breach if pre-positioning delayed beyond D-7",
     "recommended_actions": [
-      "Pre-position cold-chain gift-set inventory at SJ_SECURE 2 weeks before Seollal (D-14 cutoff)",
+      "Begin inventory build at SJ_SECURE from D-14 (supplier confirmation and slot booking)",
+      "Execute final push pre-positioning at D-7 (RDA: buying concentrated in final 1 week)",
       "Activate DJ_CENTRAL overflow for FMCG gift-sets (Spam/tuna/laver gift-boxes)",
       "Increase cold-dock staffing at SJ_SECURE +30% in final week before holiday",
       "Coordinate inbound from CJ Freshway, Sajo on D-14 cutoff",
-      "Stage last-mile cold vehicles at GG_METRO for Seoul/Gyeonggi delivery surge"
+      "Stage last-mile cold vehicles at GG_METRO for Seoul/Gyeonggi delivery surge",
+      "Execute markdowns and inventory transfer for residual perishables within T+1 (6-10 day recovery window)"
     ],
-    "mid2_reference": "Seollal gift purchase concentrated final 1 week before holiday (Rural Development Administration survey data cited in MID 2)"
+    "mid2_reference": "Seollal gift-set preorder +28% YoY (E-Mart 2026); pork gift sets +59%; fruit +142%. Gift buying concentrated final 1 week before holiday (RDA survey, MID 12)"
   },
   {
     "event_id": "E3",
@@ -42,7 +44,7 @@
     "affected_hubs": ["GG_METRO", "IC_AIRPORT"],
     "seasonal_index": {"Durables_Electronics": 0.88},
     "capacity_gap_tons": {"GG_METRO": 2400},
-    "demand_spike_note": "Spring product launch season — Samsung Galaxy and LG flagship launch window (Feb-Mar). IC_AIRPORT express import for launch inventory. Narrow-window capacity stress despite lower seasonal index. Capacity gap GG_METRO M02=2400 tons.",
+    "demand_spike_note": "Spring product launch season — Samsung Galaxy and LG flagship launch window (Feb-Mar). IC_AIRPORT express import for launch inventory. Narrow-window capacity stress despite lower seasonal index. MID 12: 11Street also runs spring Grand 11th edition (May 7-17 with May 1-6 pre-promo) and SSG Landers Shopping Festa in spring (+14% YoY). Capacity gap GG_METRO M02=2400 tons.",
     "risk": "Capacity overflow at IC_AIRPORT and GG_METRO during narrow M02-M03 launch wave",
     "recommended_actions": [
       "Pre-position 30% launch inventory 2 weeks before release date",
@@ -51,7 +53,7 @@
       "Coordinate inbound with manufacturer release calendar",
       "Negotiate temporary 3PL overflow contracts"
     ],
-    "mid2_reference": "MID 2: Spring new product launch season Feb-Mar is primary window for major Korean OEM electronics releases"
+    "mid2_reference": "Spring new product launch season Feb-Mar; 11Street spring Grand 11th May 7-17 with pre-promo May 1-6; SSG Landers Shopping Festa spring +14% YoY (MID 12)"
   },
   {
     "event_id": "E4",
@@ -61,16 +63,19 @@
     "affected_hubs": ["BS_PORT", "GW_BULKY"],
     "seasonal_index": {"Industrial_Materials": 1.00, "overall": 1.06},
     "capacity_gap_tons": {"BS_PORT_M07": 1800, "BS_PORT_M08": 1900, "GW_BULKY": 800},
-    "demand_spike_note": "Summer construction and heavy industry procurement peak. POSCO, Hyundai HI, shipbuilding yards increase steel/materials orders for Q3 delivery. Capacity gaps: BS_PORT M07=1800t, M08=1900t; GW_BULKY 800t.",
-    "risk": "Storage shortage for bulky inventory during M07-M08 storage-intensive industrial flow",
+    "demand_spike_note": "Summer construction and heavy industry procurement peak. POSCO, Hyundai HI, shipbuilding yards increase steel/materials orders for Q3 delivery. MID 12 NOTE: No public event-period demand % available for Industrial_Materials — planning is CONTINUITY-DRIVEN, not promotion-driven. Korea Customs runs 24-hr special measures during Seollal period (34 offices); Busan Port maintains near-normal operations on holiday days with 24-hr Port-MIS standby. Focus: buffer stock build before holiday shutdowns, not demand uplift. Capacity gaps: BS_PORT M07=1800t, M08=1900t; GW_BULKY 800t.",
+    "service_continuity_flag": true,
+    "risk": "Storage shortage for bulky inventory during M07-M08 storage-intensive industrial flow; holiday restart congestion post-Chuseok",
     "recommended_actions": [
       "Lease overflow yard within 30km of BS_PORT (gap 1800-1900 tons)",
       "Cross-dock directly from vessel to buyer when possible",
       "Reduce safety stock days for slow-moving Industrial_Materials SKUs",
       "Pre-clear floor space at GW_BULKY 2 weeks ahead of peak",
-      "Coordinate vessel arrival with POSCO/Hyundai procurement calendar"
+      "Coordinate vessel arrival with POSCO/Hyundai procurement calendar",
+      "Front-load shipments into last working window before holiday breaks (buffer stock, not promotion stock)",
+      "Stagger production restart coordination post-holiday to avoid synchronized port congestion"
     ],
-    "mid2_reference": "MID 2: Summer construction season drives Industrial_Materials procurement July-August; seasonal index confirms M07-M08 peak corridor"
+    "mid2_reference": "Industrial_Materials: continuity-driven planning (no public event demand %). Korea Customs 24-hr clearance support; Busan Port near-normal holiday ops (MID 12)"
   },
   {
     "event_id": "E5",
@@ -79,35 +84,37 @@
     "affected_product_families": ["Fresh_Food", "FMCG_Packaged"],
     "affected_hubs": ["GG_METRO", "DJ_CENTRAL", "BS_PORT"],
     "seasonal_index": {"Fresh_Food": 1.15, "FMCG_Packaged": 1.12},
-    "demand_spike_note": "Chuseok (Korean Thanksgiving) — highest Fresh_Food seasonal index of year (1.15). MID 2: 45.3% of gift-set purchases occur in the final 1 week before Chuseok, 24.4% two weeks before. Chuseok 2025: Oct 6 (holiday Oct 5-8). Jesa food demand: premium beef, seafood, songpyeon, premium fruit. FMCG gift-set surge (Spam, laver, cooking oil sets).",
-    "risk": "Fresh_Food cold-chain SLA breach in final week before Chuseok; FMCG gift-set stockout at DJ_CENTRAL",
+    "demand_spike_note": "Chuseok (Korean Thanksgiving) — highest Fresh_Food seasonal index of year (1.15). MID 12 quantitative signals: KAMIS survey found 45.3% of gift-set purchases in the FINAL 1 WEEK before Chuseok, 24.4% two weeks before, 26.8% around holiday start. E-Mart 'Naturalism' processed gift sets: +72.4% Seollal 2025 / +41.7% Chuseok 2025. Jesa food demand: premium beef, seafood, songpyeon, premium fruit. FMCG gift-set surge (Spam, laver, cooking oil sets). Chuseok 2025: Oct 6 (holiday Oct 5-8).",
+    "risk": "Fresh_Food cold-chain SLA breach in final week before Chuseok (45.3% buy in T-1); FMCG gift-set stockout at DJ_CENTRAL",
     "recommended_actions": [
       "Begin cold-chain inventory build at SJ_SECURE and GG_METRO from D-21",
       "Allocate dedicated Chuseok gift-set pick lane at DJ_CENTRAL from D-14",
       "Increase receiving slot capacity at GG_METRO +30% for M09 peak",
-      "Pre-negotiate 3PL cold carrier surge capacity for final-week delivery",
-      "Sync FMCG inbound with manufacturers on D-14 cutoff (45.3% buy in final week per KAMIS survey)"
+      "Pre-negotiate 3PL cold carrier surge capacity for final-week delivery (45.3% buy in T-1 per KAMIS)",
+      "Sync FMCG inbound with manufacturers on D-14 cutoff; finalize surge plan at D-7",
+      "Execute rapid markdown and transfer for residual perishables within T+1 window"
     ],
-    "mid2_reference": "MID 2: Chuseok 45.3% gift-set purchases in final week before holiday (KAMIS survey). Fresh_Food seasonal index M09=1.15 — highest of year."
+    "mid2_reference": "Chuseok 45.3% gift-set purchases in final week (KAMIS). E-Mart FMCG gift sets: +72.4% Seollal / +41.7% Chuseok 2025 (MID 12)"
   },
   {
     "event_id": "E6",
-    "event_name": "M11_FMCG_Packaged_peak_window",
+    "event_name": "M11_FMCG_Packaged_Ecommerce_peak_window",
     "months": ["2023-11"],
     "affected_product_families": ["FMCG_Packaged", "Ecommerce_Misc"],
     "affected_hubs": ["GG_METRO", "BS_PORT", "DJ_CENTRAL"],
     "seasonal_index": {"FMCG_Packaged": 0.94, "Ecommerce_Misc": 0.98},
     "capacity_gap_tons": {"GG_METRO": 2000},
-    "demand_spike_note": "November mega-sale corridor — NOT a single day. MID 2 exact dates: Korea Sale Festa Nov 9-30 (some discounts Nov 1); Gmarket Big Smile Day Nov 1-10; 11Street Grand 11th Nov 1-11; Lotte Super L.Day Oct 28-Nov 6; Coupang Black Friday to Nov 17. Extended 4-week staggered wave with coupon releases and delivery cutoffs. GG_METRO capacity gap M11=2000 tons.",
+    "demand_spike_note": "November mega-sale corridor — NOT a single day. MID 12 exact dates & quantitative signals: Korea Sale Festa Nov 9-30 (some appliance/auto deals from Nov 1); Gmarket Big Smile Day Nov 1-10; 11Street Grand 11th Nov 1-11; Lotte Super L.Day Oct 28-Nov 6 + Thank You Week Oct 31-Nov 13; SSG Day Nov 1-10 (pre-start Oct 30); Coupang Black Friday electronics to Nov 17, food Black Friday Nov 19-30. Statistics Korea: online Food & beverages +6.1% MoM Nov 2025; cosmetics +7.5% MoM Nov 2025. Total online shopping +5.7% MoM Nov 2025 (Kostat). Gmarket Big Smile Day: participating sellers avg +437% vs normal. Extended 4-week staggered wave with coupon releases and delivery cutoffs. GG_METRO capacity gap M11=2000 tons.",
     "risk": "Extended demand surge requiring flex ops across 4-week M11 corridor; SLA pressure from competing promotions",
     "recommended_actions": [
       "Increase inbound receiving slot capacity +25% starting Oct 28 (Lotte promo start)",
-      "Pre-build picking waves the night before each promo launch (Nov 1, 9, 11 key dates)",
+      "Pre-build picking waves the night before each promo launch (Oct 30, Nov 1, Nov 9, Nov 11 key dates)",
       "Add 3PL overflow at GG_METRO for 2000-ton capacity gap",
       "Sync inbound receiving with downstream PO calendar for each retailer wave",
-      "Staff flex +25% at DJ_CENTRAL for nationwide relay surge Nov 9-17"
+      "Staff flex +25% at DJ_CENTRAL for nationwide relay surge Nov 9-17",
+      "Separate electronics and food Black Friday flows: electronics peaks Nov 1-17, food Black Friday peaks Nov 19-30"
     ],
-    "mid2_reference": "MID 2 exact dates: Korea Sale Festa Nov 9-30; Gmarket Big Smile Day Nov 1-10; 11Street Grand 11th Nov 1-11; Lotte Super L.Day Oct 28-Nov 6; Coupang Black Friday to Nov 17"
+    "mid2_reference": "Korea Sale Festa Nov 9-30; Gmarket Big Smile Day Nov 1-10 (+437% for sellers); 11Street Nov 1-11; Lotte Oct 28-Nov 13; SSG Day Nov 1-10; Coupang electronics to Nov 17, food Nov 19-30. Kostat: total online +5.7% MoM Nov 2025 (MID 12)"
   },
   {
     "event_id": "E7",
@@ -116,16 +123,18 @@
     "affected_product_families": ["Durables_Electronics"],
     "affected_hubs": ["SJ_SECURE", "IC_AIRPORT", "GG_METRO"],
     "seasonal_index": {"Durables_Electronics": 1.08},
-    "demand_spike_note": "Q4 Durables peak — Samsung/LG year-end appliance promotions, Black Friday electronics, Coupang electronics Nov promo. Durables seasonal index M11=1.08 highest of year. High-value goods: elevated theft/loss risk. Capacity gap overlaps with FMCG surge at GG_METRO.",
-    "risk": "Elevated theft/loss risk on high-value electronics; dual-peak overlap with FMCG at GG_METRO",
+    "demand_spike_note": "Q4 Durables peak. MID 12 quantitative signals: Statistics Korea online Home electric appliances +12.4% MoM Nov 2025; computers/computer-related +28.1% MoM Nov 2025. Gmarket Big Smile Day 2023: appliance GMV +73% in first week, monitors +136%, audio +72%, high-ticket categories +68%. Post-peak: home electric appliances -7.2% MoM Dec 2025, home electric/electronic equipment -9.7% MoM. Coupang Black Friday: 10,000+ appliances and digital products on Rocket Delivery (free shipping, next-day, free returns). Durables seasonal index M11=1.08 highest of year. High-value goods require SJ_SECURE routing; returns surge in T+1.",
+    "risk": "Elevated theft/loss risk on high-value electronics; dual-peak overlap with FMCG at GG_METRO; reverse logistics surge in T+1 (post-event -7.2% to -9.7% MoM demand drop)",
     "recommended_actions": [
       "Route high-value electronics (>USD 500/unit) through SJ_SECURE only",
       "Increase guarded transit checkpoints on Seoul-Incheon-Gyeonggi corridor",
       "Add cargo insurance rider for the M11-M12 window",
       "Separate electronics pick-and-pack from FMCG at GG_METRO",
-      "Pre-position Q4 electronics at IC_AIRPORT from late October"
+      "Pre-position Q4 electronics at IC_AIRPORT from late October",
+      "Pre-build returns processing capacity at GG_METRO and IC_AIRPORT for T+1 (Dec) reverse logistics wave",
+      "Allocate vendor stock and bulky-delivery/installation slots for appliances ahead of Korea Sale Festa opening"
     ],
-    "mid2_reference": "MID 2: November mega-sale drives Durables_Electronics peak (seasonal index 1.08). Korea Sale Festa appliance discounts begin Nov 1."
+    "mid2_reference": "Appliances +12.4% MoM, computers +28.1% MoM Nov 2025 (Kostat); Gmarket Big Smile Day appliances +73%, monitors +136%; post-peak appliances -7.2% MoM Dec 2025 (MID 12)"
   },
   {
     "event_id": "E8",
@@ -134,13 +143,31 @@
     "affected_product_families": ["Fresh_Food"],
     "affected_hubs": ["SJ_SECURE", "GG_METRO"],
     "seasonal_index": {"Fresh_Food": 0.67},
-    "demand_spike_note": "Year-end premium food gifting — Korean corporate gift culture drives high-value cold-chain shipments (premium Hanwoo beef, seafood hampers, health supplements) in late December. Aggregate index dips but premium SKU value spikes significantly.",
-    "risk": "Cold-chain capacity constraint for premium year-end food gifts; SJ_SECURE throughput limit",
+    "demand_spike_note": "Year-end premium food gifting — Korean corporate gift culture drives high-value cold-chain shipments (premium Hanwoo beef, seafood hampers, health supplements) in late December. SSG.com year-end grocery events combine packaged foods and household staples. MID 12: SSG year-end grocery special from Dec 18; 11Street Monthly 11th Dec 10. Aggregate index dips (0.67) but premium SKU value spikes significantly. Flash promotion lead times short (1-2 weeks for Christmas/year-end gifting; 1-7 days for digital flash deals).",
+    "risk": "Cold-chain capacity constraint for premium year-end food gifts; SJ_SECURE throughput limit; short-notice flash promotions create demand spikes",
     "recommended_actions": [
       "Reserve 20% cold-chain capacity at SJ_SECURE for premium fresh gifting from Dec 15",
       "Coordinate with Hanwoo/seafood premium suppliers for Dec 20-25 delivery window",
-      "Add express cold-vehicle fleet at GG_METRO for B2C premium delivery"
+      "Add express cold-vehicle fleet at GG_METRO for B2C premium delivery",
+      "Staff SSG year-end grocery event coverage at DJ_CENTRAL from Dec 18"
     ],
-    "mid2_reference": "MID 2: Year-end Korean corporate gift culture — premium fresh food hampers are standard B2B gifting distinct from Chuseok/Seollal mass-market gift-sets."
+    "mid2_reference": "Year-end Korean corporate gift culture; SSG year-end grocery special Dec 18; 11Street Monthly 11th Dec 10; flash sales 1-2 week lead times (MID 12)"
+  },
+  {
+    "event_id": "E9",
+    "event_name": "M05_Spring_Ecommerce_Durables_peak_window",
+    "months": ["2023-05"],
+    "affected_product_families": ["Ecommerce_Misc", "Durables_Electronics", "FMCG_Packaged"],
+    "affected_hubs": ["GG_METRO", "IC_AIRPORT"],
+    "seasonal_index": {"Ecommerce_Misc": 1.03, "Durables_Electronics": 0.95},
+    "demand_spike_note": "Spring mega-sale corridor — MID 12 confirmed events: 11Street Grand 11th SPRING edition May 7-17, 2025 with pre-promotion May 1-6; SSG Landers Shopping Festa spring (+14% YoY in 2025); Gmarket Big Smile Day spring/fall wave edition (May timing confirmed). Lead pattern: T-6 to T-1 days meaningful for marketplace, digital, and e-coupon categories (reservation buying behavior). Buyers increasingly watch 'hero deals' in advance; sellers and logistics providers use pre-window to stage stock into guaranteed-delivery channels.",
+    "risk": "May spring corridor underestimated if only November planned for; IC_AIRPORT and GG_METRO dual-peak with spring product launches (E3 overlap)",
+    "recommended_actions": [
+      "Enroll high-probability SKUs into guaranteed-delivery lanes (11Street Shooting Delivery, Gmarket Star Delivery) by April 25",
+      "Pre-stage marketplace inventory at GG_METRO by May 1 for 11Street Grand 11th pre-promo",
+      "Add temporary parcel capacity for May 7-17 peak window",
+      "Coordinate with spring product launch pipeline (overlap with E3 M02-M03 carryover inventory)"
+    ],
+    "mid2_reference": "11Street Grand 11th spring edition May 7-17 (pre-promo May 1-6); SSG Landers Shopping Festa spring +14% YoY; Gmarket Big Smile Day spring wave (MID 12)"
   }
 ]

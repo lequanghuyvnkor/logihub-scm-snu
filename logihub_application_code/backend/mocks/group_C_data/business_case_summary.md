@@ -24,6 +24,7 @@ Switching from the current 3-hub configuration (S0: GG_METRO, SJ_SECURE, BS_PORT
 | Total CapEx (4 phases) | USD 142,000 |
 | **Payback Period** | **3 months** |
 | Net First-Year Saving | USD 423,473 |
+| **Benefit-Cost Ratio (BCR)** | **3.98** (> 2.5 → Implement ✅) |
 
 ### Cost Saving Decomposition
 

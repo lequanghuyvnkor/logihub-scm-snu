@@ -37,7 +37,7 @@ export default function AnalysisView() {
     setLoading(true);
     setError(null);
     try {
-      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const API_URL = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/cross-check`);
       if (!response.ok) {
         const errData = await response.json();

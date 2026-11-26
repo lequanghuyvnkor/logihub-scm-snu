@@ -18,7 +18,7 @@ export default function DataUpload({ onUploadSuccess }: { onUploadSuccess: () =>
     setError(null);
     setResult(null);
     try {
-      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const API_URL = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/load-mock-data`);
       if (!response.ok) {
         const errorData = await response.json();
@@ -68,7 +68,7 @@ export default function DataUpload({ onUploadSuccess }: { onUploadSuccess: () =>
     if (whFile) formData.append("warehouse_file", whFile);
 
     try {
-      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const API_URL = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/upload`, {
         method: "POST",
         body: formData,

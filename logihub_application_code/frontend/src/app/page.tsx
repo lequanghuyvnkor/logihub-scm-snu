@@ -24,7 +24,7 @@ export default function Home() {
 
   const fetchBaseline = async () => {
     try {
-      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const API_URL = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/network/baseline`);
       if (response.ok) {
         const data = await response.json();
@@ -42,7 +42,7 @@ export default function Home() {
 
   const fetchPrecomputedScenarios = async () => {
     try {
-      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const API_URL = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/scenarios/precomputed`);
       if (response.ok) {
         const data = await response.json();

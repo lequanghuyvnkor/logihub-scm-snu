@@ -15,7 +15,7 @@ npm run dev
 Open http://localhost:3000. Both interfaces call `/api` on the same origin by
 default. Next.js proxies those requests to localhost:8000 in development and
 `https://logihub-scm-snu.onrender.com` in production. `API_UPSTREAM_URL` overrides
-the server-side target. `NEXT_PUBLIC_API_URL` is optional for a direct browser
+the server-side target. `NEXT_PUBLIC_API_ORIGIN` is optional for a direct browser
 connection to another API; leave it empty for the proxy. `/api/ui-config` exposes
 the browser setting to the HTML shell. Local production tests should set
 `API_UPSTREAM_URL=http://127.0.0.1:8000` when building and starting Next.js.
@@ -102,7 +102,7 @@ servers when needed. `PLAYWRIGHT_CHANNEL` can select another installed channel.
 
 For Vercel use this frontend folder as the project root, the Next.js preset, and
 `npm run build`. The default production upstream is the existing Render service
-above. Remove any legacy `NEXT_PUBLIC_API_URL=http://localhost:8000` from Vercel;
+above. Legacy `NEXT_PUBLIC_API_URL` values are ignored so an old hostname cannot reroute the new UI;
 use `API_UPSTREAM_URL` to override the backend without exposing a browser URL.
 Rebuild after changing the upstream. FastAPI and its SQLite job store run on
 Render, outside Vercel's serverless lifecycle. `/api/inventory/health` reports

@@ -96,7 +96,7 @@ export function supportsSKU(hub: InventoryHub, sku: InventorySKU) {
 }
 
 export async function inventoryAPI<T>(path: string, init?: RequestInit): Promise<T> {
-  const base = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+  const base = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
   const response = await fetch(`${base}/api/inventory${path}`, { cache: "no-store", ...init });
   const payload = await response.json();
   if (!response.ok) {

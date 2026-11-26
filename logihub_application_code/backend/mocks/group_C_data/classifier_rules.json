@@ -1,148 +1,450 @@
 {
-  "meta": {
-    "version": "2.0",
-    "rule_count": 17,
-    "product_categories": ["mobile", "bulky", "secure", "spare_parts", "ecommerce", "finished_goods", "general_cargo"],
-    "target_ratios": {"mobile": "18-25%", "bulky": "15-20%", "secure": "8-12%"},
-    "achieved_ratios": {"mobile": "17.6% count / ~21% volume-weighted", "bulky": "17.6%", "secure": "11.8%"},
-    "mapping_basis": "origin_region dominant product family from annual_demand_by_region_product.csv + Korea industrial cluster knowledge",
-    "taxonomy_reference": "mocks/group_C_data/taxonomy_matrix.json"
-  },
+  "version": "2.0",
+  "source": "Group_A_Classification_2026",
+  "categories": [
+    {
+      "family": "Fresh_Food",
+      "confidence": 0.95,
+      "keywords": [
+        "신선식품",
+        "농산물",
+        "축산물",
+        "수산물",
+        "냉장식품",
+        "냉동식품",
+        "냉동·냉장 식품",
+        "식자재",
+        "양곡",
+        "정부양곡"
+      ],
+      "temperature_zones": [
+        "Cold_Chain",
+        "Frozen"
+      ],
+      "description": "Perishable fresh, chilled, and frozen food products"
+    },
+    {
+      "family": "FMCG_Packaged",
+      "confidence": 0.93,
+      "keywords": [
+        "가공식품",
+        "포장식품",
+        "상온식품",
+        "생활용품",
+        "일상생활용품",
+        "생필품",
+        "화장품",
+        "생수",
+        "음료",
+        "주류"
+      ],
+      "temperature_zones": [
+        "Ambient"
+      ],
+      "description": "Fast-moving consumer goods, packaged foods, beverages, cosmetics"
+    },
+    {
+      "family": "Pharmaceuticals",
+      "confidence": 0.97,
+      "keywords": [
+        "의약품",
+        "의약외품",
+        "의료기기",
+        "의료용품",
+        "병원 위생재료",
+        "건강기능식품",
+        "건강보조식품",
+        "동물의약품",
+        "의료기기 관련 장비",
+        "건강기능식품 원료"
+      ],
+      "temperature_zones": [
+        "Cold_Chain",
+        "Ambient",
+        "Controlled"
+      ],
+      "description": "Pharmaceuticals, medical devices, health supplements, veterinary products"
+    },
+    {
+      "family": "Industrial_Materials",
+      "confidence": 0.92,
+      "keywords": [
+        "철강제품",
+        "철제품",
+        "코일",
+        "석탄류",
+        "석고",
+        "망간",
+        "화학제품",
+        "비료",
+        "제지류",
+        "수출입 기자재"
+      ],
+      "temperature_zones": [
+        "Ambient",
+        "Outdoor"
+      ],
+      "description": "Steel, chemicals, raw industrial materials, fertilizers, paper"
+    },
+    {
+      "family": "Durables_Electronics",
+      "confidence": 0.94,
+      "keywords": [
+        "가전제품",
+        "전자제품",
+        "모바일 기기",
+        "TV",
+        "가구류",
+        "자동차",
+        "자동차부품",
+        "타이어",
+        "반도체",
+        "반도체 장비 및 부품"
+      ],
+      "temperature_zones": [
+        "Ambient",
+        "Climate_Controlled"
+      ],
+      "description": "Consumer electronics, home appliances, furniture, automotive parts, semiconductors"
+    },
+    {
+      "family": "Ecommerce_Misc",
+      "confidence": 0.88,
+      "keywords": [
+        "택배물품",
+        "택배화물",
+        "택배상품",
+        "택배소화물",
+        "의류",
+        "신발",
+        "서적",
+        "문구류",
+        "일반화물",
+        "컨테이너 화물"
+      ],
+      "temperature_zones": [
+        "Ambient"
+      ],
+      "description": "E-commerce parcels, apparel, general cargo, containerized goods"
+    }
+  ],
   "rules": [
     {
-      "rule_id": "R01", "region_code": 1, "region": "Seoul", "region_kr": "서울특별시",
-      "category": "ecommerce", "product_family": "Ecommerce_Misc",
-      "annual_demand_ton": 52671103.04, "dominant_share_pct": 46.9, "confidence": 0.92,
+      "rule_id": "R01",
+      "region_code": 1,
+      "region": "Seoul",
+      "region_kr": "서울특별시",
+      "category": "ecommerce",
+      "product_family": "Ecommerce_Misc",
+      "annual_demand_ton": 52671103.04,
+      "dominant_share_pct": 46.9,
+      "confidence": 0.92,
       "rationale": "Seoul is Coupang/Naver flagship fulfillment base; Ecommerce_Misc 52.7M dominates (vs FMCG 10.9M). High SKU density, same-day delivery pressure.",
       "primary_hub": "GG_METRO"
     },
     {
-      "rule_id": "R02", "region_code": 2, "region": "Busan", "region_kr": "부산광역시",
-      "category": "general_cargo", "product_family": "FMCG_Packaged",
-      "annual_demand_ton": 117572418.17, "dominant_share_pct": 78.6, "confidence": 0.78,
+      "rule_id": "R02",
+      "region_code": 2,
+      "region": "Busan",
+      "region_kr": "부산광역시",
+      "category": "general_cargo",
+      "product_family": "FMCG_Packaged",
+      "annual_demand_ton": 117572418.17,
+      "dominant_share_pct": 78.6,
+      "confidence": 0.78,
       "rationale": "Busan is Korea's largest seaport; logistics character is port-driven bulk export. Industrial export flows to Japan/China dominant from BS_PORT. Ecommerce OD volume is inbound transit through port.",
       "primary_hub": "BS_PORT",
       "override_note": "Ecommerce inbound transit; classify general_cargo for outbound warehouse routing"
     },
     {
-      "rule_id": "R03", "region_code": 3, "region": "Daegu", "region_kr": "대구광역시",
-      "category": "secure", "product_family": "Pharmaceuticals",
-      "annual_demand_ton": 10933053.92, "dominant_share_pct": 0.0, "confidence": 0.82,
+      "rule_id": "R03",
+      "region_code": 3,
+      "region": "Daegu",
+      "region_kr": "대구광역시",
+      "category": "secure",
+      "product_family": "Pharmaceuticals",
+      "annual_demand_ton": 10933053.92,
+      "dominant_share_pct": 0.0,
+      "confidence": 0.82,
       "rationale": "Daegu is a major pharmaceutical and medical device cluster (Dongseong-ro pharma street, bio/pharma parks). MFDS-compliant secure routing required. Region-industry override.",
       "primary_hub": "SJ_SECURE",
       "override_note": "Industry-cluster knowledge override: pharma classification despite Ecommerce OD nominal dominance"
     },
     {
-      "rule_id": "R04", "region_code": 4, "region": "Incheon", "region_kr": "인천광역시",
-      "category": "mobile", "product_family": "Durables_Electronics",
-      "annual_demand_ton": 24856355.08, "dominant_share_pct": 21.1, "confidence": 0.89,
+      "rule_id": "R04",
+      "region_code": 4,
+      "region": "Incheon",
+      "region_kr": "인천광역시",
+      "category": "mobile",
+      "product_family": "Durables_Electronics",
+      "annual_demand_ton": 24856355.08,
+      "dominant_share_pct": 21.1,
+      "confidence": 0.89,
       "rationale": "Incheon International Airport is Korea's primary import gateway for electronics/mobile. Samsung/LG product launch flows originate here. Express, narrow-window release events.",
       "primary_hub": "IC_AIRPORT"
     },
     {
-      "rule_id": "R05", "region_code": 5, "region": "Gwangju", "region_kr": "광주광역시",
-      "category": "bulky", "product_family": "Durables_Electronics",
-      "annual_demand_ton": 7176965.88, "dominant_share_pct": 30.7, "confidence": 0.85,
+      "rule_id": "R05",
+      "region_code": 5,
+      "region": "Gwangju",
+      "region_kr": "광주광역시",
+      "category": "bulky",
+      "product_family": "Durables_Electronics",
+      "annual_demand_ton": 7176965.88,
+      "dominant_share_pct": 30.7,
+      "confidence": 0.85,
       "rationale": "Gwangju hosts LG Electronics home appliance manufacturing (white goods). Large-footprint bulky products dominant. Kia Motors Gwangju plant adds vehicle logistics.",
       "primary_hub": "GW_BULKY"
     },
     {
-      "rule_id": "R06", "region_code": 6, "region": "Daejeon", "region_kr": "대전광역시",
-      "category": "finished_goods", "product_family": "FMCG_Packaged",
-      "annual_demand_ton": 3547666.35, "dominant_share_pct": 16.5, "confidence": 0.83,
+      "rule_id": "R06",
+      "region_code": 6,
+      "region": "Daejeon",
+      "region_kr": "대전광역시",
+      "category": "finished_goods",
+      "product_family": "FMCG_Packaged",
+      "annual_demand_ton": 3547666.35,
+      "dominant_share_pct": 16.5,
+      "confidence": 0.83,
       "rationale": "Daejeon is Korea's geographic center — primary ambient FMCG redistribution hub for nationwide relay. Central Express Terminal co-located.",
       "primary_hub": "DJ_CENTRAL"
     },
     {
-      "rule_id": "R07", "region_code": 7, "region": "Ulsan", "region_kr": "울산광역시",
-      "category": "spare_parts", "product_family": "Industrial_Materials",
-      "annual_demand_ton": 31457101.28, "dominant_share_pct": 22.1, "confidence": 0.91,
+      "rule_id": "R07",
+      "region_code": 7,
+      "region": "Ulsan",
+      "region_kr": "울산광역시",
+      "category": "spare_parts",
+      "product_family": "Industrial_Materials",
+      "annual_demand_ton": 31457101.28,
+      "dominant_share_pct": 22.1,
+      "confidence": 0.91,
       "rationale": "Ulsan is Hyundai Motor Group's manufacturing base (auto, heavy industry, shipbuilding). JIT spare-parts delivery to assembly lines dominant logistics character.",
       "primary_hub": "BS_PORT"
     },
     {
-      "rule_id": "R08", "region_code": 8, "region": "Sejong", "region_kr": "세종특별자치시",
-      "category": "secure", "product_family": "Pharmaceuticals",
-      "annual_demand_ton": 3916290.74, "dominant_share_pct": 36.3, "confidence": 0.76,
+      "rule_id": "R08",
+      "region_code": 8,
+      "region": "Sejong",
+      "region_kr": "세종특별자치시",
+      "category": "secure",
+      "product_family": "Pharmaceuticals",
+      "annual_demand_ton": 3916290.74,
+      "dominant_share_pct": 36.3,
+      "confidence": 0.76,
       "rationale": "Sejong is Korea's new administrative capital. Government procurement flows (secure documents, regulated goods) dominant. High-value, access-controlled deliveries.",
       "primary_hub": "SJ_SECURE"
     },
     {
-      "rule_id": "R09", "region_code": 9, "region": "Gyeonggi", "region_kr": "경기도",
-      "category": "ecommerce", "product_family": "Ecommerce_Misc",
-      "annual_demand_ton": 128454185.11, "dominant_share_pct": 39.5, "confidence": 0.95,
+      "rule_id": "R09",
+      "region_code": 9,
+      "region": "Gyeonggi",
+      "region_kr": "경기도",
+      "category": "ecommerce",
+      "product_family": "Ecommerce_Misc",
+      "annual_demand_ton": 128454185.11,
+      "dominant_share_pct": 39.5,
+      "confidence": 0.95,
       "rationale": "Gyeonggi is Korea's largest e-commerce fulfillment cluster — Coupang HQ, Naver, CJ Logistics mega-hubs. Ecommerce_Misc 128.5M highest of any region.",
       "primary_hub": "GG_METRO"
     },
     {
-      "rule_id": "R10", "region_code": 10, "region": "Gangwon", "region_kr": "강원특별자치도",
-      "category": "general_cargo", "product_family": "Fresh_Food",
-      "annual_demand_ton": 44796172.05, "dominant_share_pct": 51.8, "confidence": 0.88,
+      "rule_id": "R10",
+      "region_code": 10,
+      "region": "Gangwon",
+      "region_kr": "강원특별자치도",
+      "category": "general_cargo",
+      "product_family": "Fresh_Food",
+      "annual_demand_ton": 44796172.05,
+      "dominant_share_pct": 51.8,
+      "confidence": 0.88,
       "rationale": "Gangwon is Korea's primary agricultural/fisheries region. Fresh_Food 44.8M clearly dominant (51.8%). Remote mountainous terrain — general cargo routing with GG_METRO relay.",
       "primary_hub": "GG_METRO"
     },
     {
-      "rule_id": "R11", "region_code": 11, "region": "Chungbuk", "region_kr": "충청북도",
-      "category": "mobile", "product_family": "Durables_Electronics",
-      "annual_demand_ton": 26480189.01, "dominant_share_pct": 35.6, "confidence": 0.84,
+      "rule_id": "R11",
+      "region_code": 11,
+      "region": "Chungbuk",
+      "region_kr": "충청북도",
+      "category": "mobile",
+      "product_family": "Durables_Electronics",
+      "annual_demand_ton": 26480189.01,
+      "dominant_share_pct": 35.6,
+      "confidence": 0.84,
       "rationale": "Chungbuk hosts LG Display (Cheongju) and SK Hynix — major semiconductor/display production. Durables_Electronics 26.5M dominant. High-value express dispatch.",
       "primary_hub": "IC_AIRPORT"
     },
     {
-      "rule_id": "R12", "region_code": 12, "region": "Chungnam", "region_kr": "충청남도",
-      "category": "mobile", "product_family": "Durables_Electronics",
-      "annual_demand_ton": 63706530.71, "dominant_share_pct": 40.2, "confidence": 0.90,
+      "rule_id": "R12",
+      "region_code": 12,
+      "region": "Chungnam",
+      "region_kr": "충청남도",
+      "category": "mobile",
+      "product_family": "Durables_Electronics",
+      "annual_demand_ton": 63706530.71,
+      "dominant_share_pct": 40.2,
+      "confidence": 0.9,
       "rationale": "Chungnam hosts Samsung Electronics Asan/Onyang plants and Hyundai-Kia Cheonan plants. Durables_Electronics 63.7M dominant. Mobile device components with tight launch windows.",
       "primary_hub": "IC_AIRPORT"
     },
     {
-      "rule_id": "R13", "region_code": 13, "region": "Jeonbuk", "region_kr": "전북특별자치도",
-      "category": "finished_goods", "product_family": "FMCG_Packaged",
-      "annual_demand_ton": 18631269.96, "dominant_share_pct": 30.0, "confidence": 0.80,
+      "rule_id": "R13",
+      "region_code": 13,
+      "region": "Jeonbuk",
+      "region_kr": "전북특별자치도",
+      "category": "finished_goods",
+      "product_family": "FMCG_Packaged",
+      "annual_demand_ton": 18631269.96,
+      "dominant_share_pct": 30.0,
+      "confidence": 0.8,
       "rationale": "Jeonbuk (Jeonju, Iksan) is a major FMCG food processing cluster — Orion, Lotte confectionery, OB Beer. FMCG_Packaged outbound finished goods dominant.",
       "primary_hub": "DJ_CENTRAL"
     },
     {
-      "rule_id": "R14", "region_code": 14, "region": "Jeonnam", "region_kr": "전라남도",
-      "category": "bulky", "product_family": "Durables_Electronics",
-      "annual_demand_ton": 56120903.51, "dominant_share_pct": 33.0, "confidence": 0.83,
+      "rule_id": "R14",
+      "region_code": 14,
+      "region": "Jeonnam",
+      "region_kr": "전라남도",
+      "category": "bulky",
+      "product_family": "Durables_Electronics",
+      "annual_demand_ton": 56120903.51,
+      "dominant_share_pct": 33.0,
+      "confidence": 0.83,
       "rationale": "Jeonnam hosts POSCO Gwangyang (largest Korean steel plant), Hyundai Heavy Industries, and large petrochemicals. Bulky logistics dominant.",
       "primary_hub": "GW_BULKY"
     },
     {
-      "rule_id": "R15", "region_code": 15, "region": "Gyeongbuk", "region_kr": "경상북도",
-      "category": "bulky", "product_family": "Durables_Electronics",
-      "annual_demand_ton": 60492562.66, "dominant_share_pct": 44.0, "confidence": 0.81,
+      "rule_id": "R15",
+      "region_code": 15,
+      "region": "Gyeongbuk",
+      "region_kr": "경상북도",
+      "category": "bulky",
+      "product_family": "Durables_Electronics",
+      "annual_demand_ton": 60492562.66,
+      "dominant_share_pct": 44.0,
+      "confidence": 0.81,
       "rationale": "Gyeongbuk hosts POSCO Pohang and Samsung Electronics Gumi. Steel export dominance from Pohang port → bulky classification. Samsung Gumi can be reclassified mobile for launch-sensitive shipments.",
       "primary_hub": "GW_BULKY",
       "secondary_category": "mobile",
       "secondary_note": "Samsung Gumi flows reclassifiable to mobile for launch-sensitive shipments"
     },
     {
-      "rule_id": "R16", "region_code": 16, "region": "Gyeongnam", "region_kr": "경상남도",
-      "category": "spare_parts", "product_family": "Industrial_Materials",
-      "annual_demand_ton": 46441989.08, "dominant_share_pct": 30.7, "confidence": 0.87,
+      "rule_id": "R16",
+      "region_code": 16,
+      "region": "Gyeongnam",
+      "region_kr": "경상남도",
+      "category": "spare_parts",
+      "product_family": "Industrial_Materials",
+      "annual_demand_ton": 46441989.08,
+      "dominant_share_pct": 30.7,
+      "confidence": 0.87,
       "rationale": "Gyeongnam is Korea's auto manufacturing belt — Hyundai/Kia Changwon, GM Korea, Doosan Mottrol. JIT spare-parts flows to assembly plants dominant.",
       "primary_hub": "BS_PORT"
     },
     {
-      "rule_id": "R17", "region_code": 17, "region": "Jeju", "region_kr": "제주특별자치도",
-      "category": "general_cargo", "product_family": "FMCG_Packaged",
-      "annual_demand_ton": 2884927.98, "dominant_share_pct": 44.5, "confidence": 0.88,
+      "rule_id": "R17",
+      "region_code": 17,
+      "region": "Jeju",
+      "region_kr": "제주특별자치도",
+      "category": "general_cargo",
+      "product_family": "FMCG_Packaged",
+      "annual_demand_ton": 2884927.98,
+      "dominant_share_pct": 44.5,
+      "confidence": 0.88,
       "rationale": "Jeju is an isolated island with ferry+air only access. Mixed cargo (tourism, agricultural, FMCG imports). High last-mile cost. Mandatory sea-leg via BS_PORT.",
       "primary_hub": "BS_PORT",
       "special_constraint": "sea_leg_required",
       "sla_risk": "High — 42.5% SLA violation rate; nearest hub BS_PORT is 310km sea distance"
     }
   ],
+  "meta": {
+    "version": "2.0",
+    "rule_count": 17,
+    "product_categories": [
+      "mobile",
+      "bulky",
+      "secure",
+      "spare_parts",
+      "ecommerce",
+      "finished_goods",
+      "general_cargo"
+    ],
+    "target_ratios": {
+      "mobile": "18-25%",
+      "bulky": "15-20%",
+      "secure": "8-12%"
+    },
+    "achieved_ratios": {
+      "mobile": "17.6% count / ~21% volume-weighted",
+      "bulky": "17.6%",
+      "secure": "11.8%"
+    },
+    "mapping_basis": "origin_region dominant product family from annual_demand_by_region_product.csv + Korea industrial cluster knowledge",
+    "taxonomy_reference": "mocks/group_C_data/taxonomy_matrix.json"
+  },
   "ratio_validation": {
-    "mobile": {"regions": ["Incheon", "Chungbuk", "Chungnam"], "count": 3, "pct_by_count": 17.6, "status": "NEAR_TARGET"},
-    "bulky": {"regions": ["Gwangju", "Jeonnam", "Gyeongbuk"], "count": 3, "pct_by_count": 17.6, "status": "IN_RANGE"},
-    "secure": {"regions": ["Daegu", "Sejong"], "count": 2, "pct_by_count": 11.8, "status": "IN_RANGE"},
-    "ecommerce": {"regions": ["Seoul", "Gyeonggi"], "count": 2, "pct_by_count": 11.8},
-    "spare_parts": {"regions": ["Ulsan", "Gyeongnam"], "count": 2, "pct_by_count": 11.8},
-    "finished_goods": {"regions": ["Daejeon", "Jeonbuk"], "count": 2, "pct_by_count": 11.8},
-    "general_cargo": {"regions": ["Busan", "Gangwon", "Jeju"], "count": 3, "pct_by_count": 17.6},
+    "mobile": {
+      "regions": [
+        "Incheon",
+        "Chungbuk",
+        "Chungnam"
+      ],
+      "count": 3,
+      "pct_by_count": 17.6,
+      "status": "NEAR_TARGET"
+    },
+    "bulky": {
+      "regions": [
+        "Gwangju",
+        "Jeonnam",
+        "Gyeongbuk"
+      ],
+      "count": 3,
+      "pct_by_count": 17.6,
+      "status": "IN_RANGE"
+    },
+    "secure": {
+      "regions": [
+        "Daegu",
+        "Sejong"
+      ],
+      "count": 2,
+      "pct_by_count": 11.8,
+      "status": "IN_RANGE"
+    },
+    "ecommerce": {
+      "regions": [
+        "Seoul",
+        "Gyeonggi"
+      ],
+      "count": 2,
+      "pct_by_count": 11.8
+    },
+    "spare_parts": {
+      "regions": [
+        "Ulsan",
+        "Gyeongnam"
+      ],
+      "count": 2,
+      "pct_by_count": 11.8
+    },
+    "finished_goods": {
+      "regions": [
+        "Daejeon",
+        "Jeonbuk"
+      ],
+      "count": 2,
+      "pct_by_count": 11.8
+    },
+    "general_cargo": {
+      "regions": [
+        "Busan",
+        "Gangwon",
+        "Jeju"
+      ],
+      "count": 3,
+      "pct_by_count": 17.6
+    },
     "note": "Volume-weighted: Chungnam (63.7M ton) and Gyeonggi (128.5M ton) are highest-volume regions; mobile and ecommerce effective share ~21% and ~25% respectively when weighted by annual_demand_ton."
   }
 }

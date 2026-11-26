@@ -12,35 +12,27 @@ This repository is organized into distinct, clean modules separating academic re
 LogiHub_Project_Archive/
 │
 ├── 📁 logistics_hub_research/       # Core Academic Research & Pre-processing
-│   ├── 📁 data_raw/                  # Raw Korean Freight O/D & Warehouse Registries (Korean)
 │   ├── 📁 data_processed/            # Cleaned, geocoded, and structured dataset (CSV format)
 │   ├── 📁 scripts/                   # Data pipelines, geocoding & baseline analytics
-│   └── 📁 outputs/                   # Static optimization outputs, plots & charts
+│   ├── 📁 outputs/                   # Optimization outputs (figures, optimization)
+│   └── 📁 reports/                   # 🆕 Generated research reports
 │
 ├── 📁 logihub_application_code/     # Live Production-Grade Software Suite
 │   ├── 📁 backend/                   # FastAPI Server & Optimization Solvers
-│   │   ├── 📁 mocks/                 # Fully decoupled mock data for independent team testing
-│   │   ├── 📄 main.py                # REST API Endpoints (Upload, Base, Optimizers)
-│   │   ├── 📄 models.py              # Mathematical Solver engines (PuLP: P-Median, CFLP, MCLP, UFLP)
-│   │   └── 📄 test_models.py         # End-to-end local solver test pipeline
+│   │   ├── 📁 engine_a/              # 🆕 Group A: Data & Demand Processing Engine
+│   │   ├── 📁 engine_b/              # 🆕 Group B: Cost Modeling & Optimization Engine
+│   │   └── 📁 mocks/                 # Fully decoupled mock data for independent team testing
 │   │
 │   └── 📁 frontend/                  # Next.js Interactive Dashboard
-│       ├── 📁 src/components/        # DashboardView, OptimizerWizard, MapViewer, ScenariosView
-│       └── 📁 src/app/               # Application Routing & Layout (TailwindCSS)
+│       └── 📁 src/                   # v2 UI with 11-step gated flow and live-reload
 │
-├── 📁 docs/                                   # Structured Project Delivery Packages (Markdown)
-│   ├── 📄 01_IN_Package_for_Group_A.md        # Group A: Demand Analytics & Ingestion Specs [IN]
-│   ├── 📄 02_IN_Package_for_Group_B.md        # Group B: Cost Modeling & Solver Specifications [IN]
-│   ├── 📄 03_IN_Package_for_Group_C.md        # Group C: Heuristics, Synthesis & Copywriting Specs [IN]
-│   ├── 📄 04_IN_Async_MockData_Workflow.md    # Async Mock-Driven Pipeline & Team Onboarding Workflow [IN]
-│   ├── 📄 05_MID_ProxyEngine.md               # Midterm Proxy Engine Architecture & Solver Specifications [MID]
-│   ├── 📄 06_MID_Proxy_to_Production_Engine.md # Bilingual Transition Paper: Proxy O/D to Production Engine [MID]
-│   ├── 📄 07_OUT_DocsResearch.md              # E2E Master Research Report (Bilingual English-Korean 🇰🇷🇺🇸) [OUT]
-│   ├── 📄 08_OUT_CostEngine6Comp.md           # Cost Engine 6-Component Simulation Breakdown [OUT]
-│   └── 📄 09_OUT_OutcomeAnalysisExample.md    # SCM Case Study Strategic Outcome Report (Bilingual English-Korean 🇰🇷🇺🇸) [OUT]
-│
+├── 📁 docs/                          # Structured Project Delivery Packages (Markdown conversions)
+├── 📁 codegraph_output/              # 🆕 Generated codebase architecture graphs
+├── 📄 LogiHub_GroupC_Master_Guide.md # 🆕 Master Guide for Group C Heuristics & Operations
+├── 📄 LogiHub_Proxy_Engine_Midterm.pptx # 🆕 Midterm Presentation Slides
+├── 📄 run_servers.ps1                # 🆕 PowerShell script to spin up project services
 ├── 📄 engine_contract.schema.json    # Strict JSON Draft-07 API Contract Schema
-└── 📄 .gitignore                     # Optimized git filters (ignores massive PDF textbooks/raw data)
+└── 📄 .gitignore                     # Optimized git filters
 ```
 
 ---
@@ -62,38 +54,32 @@ LogiHub_Project_Archive/
 4. **100% Clean & Production Ready**:
    - Fully optimized `.gitignore` prevents repository bloat from multi-megabyte research PDFs and Excel sheets while preserving rapid-deployment codebase.
 
+
 ---
 
 ## 🛠️ Quick Start & Local Setup
 
 > [!IMPORTANT]
-> **Before running any commands**, make sure you open your terminal (Command Prompt, PowerShell, or Bash) and navigate to your local project root directory (replace `/path/to` with the actual path on your computer):
+> **Before running any commands**, make sure you open your terminal (Command Prompt, PowerShell, or Bash) and navigate to your local project root directory.
 > ```cmd
 > cd /path/to/LogiHub_Project_Archive
 > ```
 
-### 1. Backend API (FastAPI)
-
-Choose the block below that matches your operating system and terminal shell to avoid errors when copy-pasting:
-
-#### 💻 Windows (Command Prompt - CMD)
-```cmd
-cd logihub_application_code\backend
-python -m venv venv
-call venv\Scripts\activate
-pip install -r requirements.txt
-python test_models.py
-uvicorn main:app --reload
+### 🚀 1-Click Start (Windows Recommended)
+We have added a streamlined PowerShell script to instantly spin up both the Backend and Frontend servers. Simply run:
+```powershell
+.\run_servers.ps1
 ```
+This will automatically launch the FastAPI and Next.js servers in separate windows and open the dashboard in your default browser.
 
-#### 🟦 Windows (PowerShell)
+### Manual Setup (Backend API)
+If you prefer starting services manually, follow these steps:
+#### 🟦 Windows (PowerShell) / 💻 CMD
 ```powershell
 cd logihub_application_code/backend
 python -m venv venv
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force
-.\venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1   # Use 'call venv\Scripts\activate' on CMD
 pip install -r requirements.txt
-python test_models.py
 uvicorn main:app --reload
 ```
 
@@ -130,15 +116,16 @@ npm run dev
 
 #### 🍎 macOS / Linux (Bash/Zsh)
 ```bash
+cd logihub_application_code/frontend
 npm install
 npm run dev
 ```
 
 > [!TIP]
-> **Windows Terminal Freezing?** If your Command Prompt or PowerShell seems "stuck" or "frozen" while running commands, you might have accidentally clicked inside the window (which activates Windows QuickEdit selection mode). Simply press **`ESC`** or **`Enter`** to unfreeze and resume execution!
+> **Windows Terminal Freezing?** If your terminal seems "frozen" while running, you might have accidentally activated QuickEdit mode. Simply press **`ESC`** or **`Enter`** to unfreeze it!
 
 > [!WARNING]
-> **NEVER run `npm audit fix --force`**: After running `npm install`, you might see warnings about vulnerabilities (`npm warn deprecated...`) and a suggestion from your terminal to run `npm audit fix --force`. **Do NOT run this command.** It will forcefully upgrade core frameworks (like Next.js/ESLint) and cause severe dependency conflicts (ERESOLVE) that will break the application and prevent it from starting.
+> **NEVER run `npm audit fix --force`**: It forcefully upgrades core frameworks and causes severe dependency conflicts (ERESOLVE) that will break the application.
 
 ---
 

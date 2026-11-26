@@ -72,6 +72,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -218,6 +219,7 @@ def _load_external_config(
 # Load once on import; build_seasonal_playbook may reload via config_json arg.
 PRODUCT_FAMILY_PROFILES, ACTION_TEMPLATES, RISK_DESCRIPTIONS = _load_external_config()
 DEFAULT_PEAK_THRESHOLD = 1.20  # seasonal_index threshold for proxy mode
+DEFAULT_REFERENCE_YEAR = 2023  # year of the public proxy freight dataset
 
 
 # ---------------------------------------------------------------------------
@@ -253,7 +255,27 @@ class SeasonalEvent:
 # Core pipeline
 # ---------------------------------------------------------------------------
 
-def _detect_peaks(demand_df: pd.DataFrame, threshold: float) -> pd.DataFrame:
+def _normalize_month(value: object, reference_year: int) -> str:
+    """Canonicalize CSV month numbers or dated months without guessing a year."""
+    if (isinstance(reference_year, bool) or not isinstance(reference_year, int)
+            or not 1 <= reference_year <= 9999):
+        raise ValueError("reference_year must be an integer between 1 and 9999")
+    text = str(value).strip()
+    dated = re.fullmatch(r"([0-9]{4})-(0[1-9]|1[0-2])", text)
+    if dated and int(dated.group(1)) > 0:
+        return text
+    # Integral floats can occur when pandas infers a numeric CSV column.
+    numbered = re.fullmatch(r"(0?[1-9]|1[0-2])(?:\.0+)?", text)
+    if numbered:
+        return f"{reference_year:04d}-{int(numbered.group(1)):02d}"
+    raise ValueError(f"Invalid month {value!r}: expected 1-12 or YYYY-MM")
+
+
+def _detect_peaks(
+    demand_df: pd.DataFrame,
+    threshold: float,
+    reference_year: int = DEFAULT_REFERENCE_YEAR,
+) -> pd.DataFrame:
     """Return rows of (month, product_family, regions, mean_index) where the
     mean seasonal_index across regions ≥ threshold."""
     # Support both old column name (region_name) and new Group A column name (region)
@@ -264,6 +286,9 @@ def _detect_peaks(demand_df: pd.DataFrame, threshold: float) -> pd.DataFrame:
         raise ValueError(
             f"demand_df missing required columns: {sorted(missing)}"
         )
+    demand_df = demand_df.assign(
+        month=demand_df["month"].map(lambda value: _normalize_month(value, reference_year))
+    )
     grouped = (
         demand_df
         .groupby(["month", "product_family"], as_index=False)
@@ -291,7 +316,7 @@ def _group_into_windows(peaks: pd.DataFrame) -> List[Dict[str, object]]:
     cur_months: List[str] = []
     cur_regions: set = set()
     cur_idx: List[float] = []
-    prev_month_int: Optional[int] = None
+    prev_month_index: Optional[int] = None
 
     def _flush() -> None:
         if cur_family and cur_months:
@@ -305,11 +330,12 @@ def _group_into_windows(peaks: pd.DataFrame) -> List[Dict[str, object]]:
     for _, row in sorted_peaks.iterrows():
         fam = row["product_family"]
         month = row["month"]
-        month_int = int(month.split("-")[1])
+        year, month_number = map(int, month.split("-"))
+        month_index = year * 12 + month_number
         is_consecutive = (
             cur_family == fam
-            and prev_month_int is not None
-            and month_int == prev_month_int + 1
+            and prev_month_index is not None
+            and month_index == prev_month_index + 1
         )
         if cur_family != fam or not is_consecutive:
             _flush()
@@ -321,14 +347,14 @@ def _group_into_windows(peaks: pd.DataFrame) -> List[Dict[str, object]]:
             cur_months.append(month)
             cur_regions.update(row["regions"])
             cur_idx.append(row["mean_index"])
-        prev_month_int = month_int
+        prev_month_index = month_index
     _flush()
     return windows
 
 
 def _generate_event_name(months: List[str], product_family: str) -> str:
     """Industry-agnostic event name derived purely from observation."""
-    nums = sorted({m.split("-")[1] for m in months})
+    nums = [m.split("-")[1] for m in sorted(set(months))]
     span = f"M{nums[0]}" if len(nums) == 1 else f"M{nums[0]}-M{nums[-1]}"
     return f"{span}_{product_family}_peak_window"
 
@@ -377,11 +403,15 @@ def build_seasonal_playbook(
     peak_threshold: float = DEFAULT_PEAK_THRESHOLD,
     min_events: int = 4,
     config_json: Optional[str | Path] = None,
+    reference_year: int = DEFAULT_REFERENCE_YEAR,
 ) -> List[dict]:
     """Generate the industry-agnostic seasonal playbook.
 
     Returns a list of contract-compliant event dicts.  If `output_path` is
     given, the same list is written to disk as JSON.
+
+    Numbered demand/gap months (1-12) use reference_year, defaulting to the
+    proxy dataset's year, 2023. Existing YYYY-MM values retain their own year.
     """
     global PRODUCT_FAMILY_PROFILES, ACTION_TEMPLATES, RISK_DESCRIPTIONS
     PRODUCT_FAMILY_PROFILES, ACTION_TEMPLATES, RISK_DESCRIPTIONS = \
@@ -390,24 +420,23 @@ def build_seasonal_playbook(
     demand_df = pd.read_csv(demand_csv)
     overloaded_df = pd.read_csv(overloaded_hubs_csv) if overloaded_hubs_csv else None
     gap_df = pd.read_csv(capacity_gap_csv) if capacity_gap_csv else None
+    if gap_df is not None and "peak_month" in gap_df.columns:
+        gap_df["peak_month"] = gap_df["peak_month"].map(
+            lambda value: _normalize_month(value, reference_year)
+        )
 
     # Progressive threshold relaxation to meet min_events.
     threshold = peak_threshold
-    peaks = _detect_peaks(demand_df, threshold)
+    peaks = _detect_peaks(demand_df, threshold, reference_year)
     windows = _group_into_windows(peaks)
     while len(windows) < min_events and threshold > 1.0:
         threshold = round(threshold - 0.05, 2)
-        peaks = _detect_peaks(demand_df, threshold)
+        peaks = _detect_peaks(demand_df, threshold, reference_year)
         windows = _group_into_windows(peaks)
     if len(windows) < min_events:
         # Fallback: take the top-N (month, family) groups by mean_index.
-        _region_col = "region" if "region" in demand_df.columns else "region_name"
         fallback = (
-            demand_df.groupby(["month", "product_family"], as_index=False)
-            .agg(
-                mean_index=("seasonal_index", "mean"),
-                regions=(_region_col, lambda s: sorted(set(s))),
-            )
+            _detect_peaks(demand_df, float("-inf"), reference_year)
             .sort_values("mean_index", ascending=False)
             .head(min_events)
             .reset_index(drop=True)
@@ -433,7 +462,7 @@ def build_seasonal_playbook(
         actions = list(base) + list(extra)
         actions = _augment_actions(actions, gap_df, months)
 
-        nums = sorted({m.split("-")[1] for m in months})
+        nums = [m.split("-")[1] for m in sorted(set(months))]
         span = f"M{nums[0]}" if len(nums) == 1 else f"M{nums[0]}-M{nums[-1]}"
         risk_text = (
             f"{RISK_DESCRIPTIONS.get(risk_type, 'Demand-side seasonal risk')} "
@@ -521,6 +550,8 @@ def _cli() -> int:
                         help="Minimum events to emit; relaxes threshold if needed")
     parser.add_argument("--config", default=None,
                         help="Path to event_catalog.json override (optional)")
+    parser.add_argument("--year", type=int, default=DEFAULT_REFERENCE_YEAR,
+                        help="Reference year for numbered months (default: 2023)")
     args = parser.parse_args()
 
     payload = build_seasonal_playbook(
@@ -531,6 +562,7 @@ def _cli() -> int:
         peak_threshold=args.threshold,
         min_events=args.min_events,
         config_json=args.config,
+        reference_year=args.year,
     )
     issues = validate_playbook(payload)
     if issues:

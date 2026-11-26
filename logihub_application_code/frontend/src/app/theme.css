@@ -1,0 +1,50 @@
+@import "../../../public/styles-theme.css";
+
+:root {
+  --bg: #f5f7fb; --surface: #fff; --surface-2: #f0f4f8; --surface-3: #e7eef5;
+  --ink: #142235; --ink-2: #334155; --ink-3: #52657b; --ink-4: #64748b;
+  --border: #d7e0eb; --accent: #087c94;
+  --ui-bg: 245 247 251; --ui-fg: 20 34 53; --ui-900: 235 240 246;
+  --ui-800: 241 245 249; --ui-700: 226 232 240; --ui-dark: 241 245 249;
+  --ui-panel: 255 255 255; --ui-border: 203 213 225; --ui-neon: 8 124 148;
+  --ui-violet: 109 40 217; --ui-success: 4 120 87; --ui-warning: 161 98 7; --ui-danger: 190 18 60;
+  --map-water: #edf4f8; --map-land: #c8dfe5; --map-neighbor: #e2eaf0;
+  --map-border: #4e7d8b; --map-neighbor-border: #9eb4c3; --map-grid: #d4e1e8;
+  --map-label: #334f60; --map-muted: #526a78; --map-active: #00859d; --map-lane: #008599;
+  --map-far-lane: #a16207; --chart-grid: #cbd5e1; --chart-label: #52657b;
+}
+:root[data-theme="dark"] {
+  --ui-bg: 11 18 32; --ui-fg: 231 237 245; --ui-900: 11 18 32;
+  --ui-800: 17 28 45; --ui-700: 27 43 66; --ui-dark: 11 18 32;
+  --ui-panel: 17 28 45; --ui-border: 43 62 85; --ui-neon: 34 211 238;
+  --ui-violet: 167 139 250; --ui-success: 52 211 153; --ui-warning: 251 191 36; --ui-danger: 251 113 133;
+  --map-water: #091722; --map-land: #153b49; --map-neighbor: #112635;
+  --map-border: #438497; --map-neighbor-border: #2a475a; --map-grid: #173040;
+  --map-label: #e0f6ff; --map-muted: #9bb4c2; --map-active: #35d7e8; --map-lane: #42d8e8;
+  --map-far-lane: #f0a866; --chart-grid: #263441; --chart-label: #9aabbe;
+}
+
+/* Existing components share semantic surfaces while retaining their layout. */
+[class~="bg-[#101923]"], [class~="bg-[#101923]/70"], [class~="bg-[#0a0a0a]"], [class~="bg-[#111111]"] { background-color: var(--surface); }
+[class~="bg-[#0c1722]"], [class~="bg-[#001829]"], [class~="bg-[#102230]/95"],
+[class~="bg-[#0c1d2b]/95"], [class~="bg-[#0a1823]/95"] { background-color: var(--surface-2); }
+.text-foreground { color: var(--ink); }
+[class~="border-slate-600"], [class~="border-slate-600/60"], [class~="border-slate-600/50"],
+[class~="border-slate-700"], [class~="border-slate-700/70"], [class~="border-slate-700/50"] { border-color: var(--border); }
+[class~="bg-slate-800/60"], [class~="bg-slate-700"], [class~="bg-slate-700/60"] { background-color: var(--surface-3); }
+
+:root[data-theme="light"] :is(.text-white, .text-slate-100, .text-slate-200, .text-gray-100, .text-gray-200) { color: var(--ink); }
+:root[data-theme="light"] :is(.text-slate-300, .text-gray-300) { color: var(--ink-2); }
+:root[data-theme="light"] :is(.text-slate-400, .text-gray-400, .text-gray-500, .text-gray-600, .text-slate-500) { color: var(--ink-3); }
+:root[data-theme="light"] :is(.text-cyan-100, .text-cyan-200, .text-cyan-300) { color: #087c94; }
+:root[data-theme="light"] :is(.text-emerald-200, .text-emerald-300) { color: #047857; }
+:root[data-theme="light"] :is(.text-rose-200, .text-rose-300) { color: #be123c; }
+:root[data-theme="light"] :is(.text-violet-200, .text-violet-300) { color: #6d28d9; }
+:root[data-theme="light"] :is([class~="bg-black/40"], [class~="bg-black/50"], [class~="bg-black/20"], [class~="bg-white/[0.03]"]) { background-color: var(--surface-2); }
+:root[data-theme="light"] [class*="bg-cyan-950"], :root[data-theme="light"] [class*="bg-cyan-900"] { background-color: #e8f6fa; }
+:root[data-theme="light"] [class*="bg-emerald-950"] { background-color: #eaf7f1; }
+:root[data-theme="light"] [class*="bg-rose-950"] { background-color: #fff0f2; }
+:root[data-theme="light"] [class~="bg-clip-text"] { background-image: linear-gradient(90deg, #142235, #087c94); }
+
+/* Every dark-mode surface, including the older workbench panels, stays dark. */
+:root[data-theme="dark"] [class~="bg-black/40"], :root[data-theme="dark"] [class~="bg-black/50"] { background-color: #0b1220; }

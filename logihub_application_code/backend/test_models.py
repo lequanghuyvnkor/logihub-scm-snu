@@ -2,11 +2,13 @@ import pandas as pd
 from models import run_p_median, run_cflp
 from utils import compute_distance_matrix
 import time
+from pathlib import Path
 
 def test_engine():
     print("Loading data...")
-    df_demand = pd.read_csv("../freight_od.csv")
-    df_hubs = pd.read_csv("../warehouse_registry.csv")
+    data_dir = Path(__file__).resolve().parents[1]
+    df_demand = pd.read_csv(data_dir / "freight_od.csv")
+    df_hubs = pd.read_csv(data_dir / "warehouse_registry.csv")
     
     print(f"Demand: {len(df_demand)}, Hubs: {len(df_hubs)}")
     

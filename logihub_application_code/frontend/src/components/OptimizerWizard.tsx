@@ -46,7 +46,7 @@ export default function OptimizerWizard({ isEnabled, onOptimizationComplete }: O
         formData.append("radius", radius.toString());
       }
 
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}${endpoint}`, {
         method: "POST",
         body: formData,

@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 body {
-  background-color: #050505;
-  color: #FAFAFA;
+  background-color: rgb(var(--ui-bg));
+  color: rgb(var(--ui-fg));
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -26,9 +26,9 @@ body {
 
 /* Glass panel utility */
 .glass-panel {
-  background: rgba(22, 25, 32, 0.6);
+  background: var(--surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }

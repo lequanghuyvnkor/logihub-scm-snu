@@ -1,0 +1,114 @@
+{
+  "schema_version": "inventory-v1.0",
+  "source": "synthetic",
+  "config": {
+    "hub_id": "SYNTHETIC_HUB_1",
+    "sku_id": "SYNTHETIC_SKU_1",
+    "unit": "unit",
+    "currency": "USD",
+    "period_unit": "day",
+    "cycle_length": 5,
+    "lead_time_periods": 0,
+    "mode": "continuous",
+    "max_inventory": 20.0,
+    "initial_inventory": 2.0,
+    "holding_cost_per_unit_period": 1.0,
+    "lost_sales_penalty_per_unit": 5.0
+  },
+  "demand": [
+    {
+      "date": "2023-01-01",
+      "demand_qty": 9.278853596915768
+    },
+    {
+      "date": "2023-01-02",
+      "demand_qty": 3.050021510445334
+    },
+    {
+      "date": "2023-01-03",
+      "demand_qty": 0.5500586367382385
+    },
+    {
+      "date": "2023-01-04",
+      "demand_qty": 0.0
+    },
+    {
+      "date": "2023-01-05",
+      "demand_qty": 6.472942428328025
+    },
+    {
+      "date": "2023-01-06",
+      "demand_qty": 9.353398974845822
+    },
+    {
+      "date": "2023-01-07",
+      "demand_qty": 4.784359135409691
+    },
+    {
+      "date": "2023-01-08",
+      "demand_qty": 0.1738776652588323
+    },
+    {
+      "date": "2023-01-09",
+      "demand_qty": 0.0
+    },
+    {
+      "date": "2023-01-10",
+      "demand_qty": 5.0595944388761405
+    },
+    {
+      "date": "2023-01-11",
+      "demand_qty": 8.437275949607207
+    },
+    {
+      "date": "2023-01-12",
+      "demand_qty": 4.0107105762067246
+    },
+    {
+      "date": "2023-01-13",
+      "demand_qty": 0.05307193936772725
+    },
+    {
+      "date": "2023-01-14",
+      "demand_qty": 0.0
+    },
+    {
+      "date": "2023-01-15",
+      "demand_qty": 6.299768875559046
+    },
+    {
+      "date": "2023-01-16",
+      "demand_qty": 9.089882961206433
+    },
+    {
+      "date": "2023-01-17",
+      "demand_qty": 3.4408812440813934
+    },
+    {
+      "date": "2023-01-18",
+      "demand_qty": 1.1785313677518174
+    },
+    {
+      "date": "2023-01-19",
+      "demand_qty": 0.6188609133556533
+    },
+    {
+      "date": "2023-01-20",
+      "demand_qty": 5.012997519356122
+    }
+  ],
+  "generation": {
+    "distribution": "clipped_uniform_v1",
+    "seed": 42,
+    "start_date": "2023-01-01",
+    "cycles": 4,
+    "demand_pattern": [
+      9.0,
+      4.0,
+      1.0,
+      0.0,
+      6.0
+    ],
+    "noise_half_width": 1.0
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Upload, File, CheckCircle, AlertCircle, Database, Server, Lock } from "lucide-react";
+import { Upload, File, CheckCircle, AlertCircle, Database, Server, Lock, Zap } from "lucide-react";
 
 export default function DataUpload({ onUploadSuccess }: { onUploadSuccess: () => void }) {
   const [mode, setMode] = useState<"proxy" | "enterprise">("proxy");
@@ -9,8 +9,30 @@ export default function DataUpload({ onUploadSuccess }: { onUploadSuccess: () =>
   const [whFile, setWhFile] = useState<File | null>(null);
   const [enterpriseFile, setEnterpriseFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [quickStartLoading, setQuickStartLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const handleQuickStart = async () => {
+    setQuickStartLoading(true);
+    setError(null);
+    setResult(null);
+    try {
+      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const response = await fetch(`${API_URL}/api/load-mock-data`);
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || "Failed to load mock data");
+      }
+      const data = await response.json();
+      setResult(data.data);
+      onUploadSuccess();
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setQuickStartLoading(false);
+    }
+  };
 
   const handleUpload = async () => {
     if (mode === "proxy" && !odFile && !whFile) {
@@ -46,7 +68,7 @@ export default function DataUpload({ onUploadSuccess }: { onUploadSuccess: () =>
     if (whFile) formData.append("warehouse_file", whFile);
 
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/upload`, {
         method: "POST",
         body: formData,
@@ -90,6 +112,24 @@ export default function DataUpload({ onUploadSuccess }: { onUploadSuccess: () =>
       <div className="space-y-4">
         {mode === "proxy" ? (
           <>
+            {/* Quick Start Button */}
+            <div
+              onClick={!quickStartLoading ? handleQuickStart : undefined}
+              className="border border-logihub-neon/40 bg-logihub-neon/5 rounded-lg p-3 text-center hover:bg-logihub-neon/10 transition-colors cursor-pointer"
+            >
+              <div className="flex items-center justify-center gap-2 font-bold text-sm text-white">
+                {quickStartLoading ? (
+                  <span className="text-logihub-neon font-mono text-xs animate-pulse">Loading...</span>
+                ) : (
+                  <>
+                    <Zap className="w-4 h-4 text-logihub-neon" />
+                    Quick Start — Korean Freight O/D 2023
+                  </>
+                )}
+              </div>
+              <p className="text-[11px] text-logihub-neon/60 mt-1">Load public proxy dataset instantly</p>
+            </div>
+
             {/* O/D Data Upload */}
             <div className="border border-dashed border-logihub-border rounded-lg p-4 text-center hover:bg-[#0a0a0a] transition-colors bg-black/20 group">
               <label className="cursor-pointer block">

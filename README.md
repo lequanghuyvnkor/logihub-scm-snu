@@ -107,7 +107,7 @@ python test_models.py
 uvicorn main:app --reload
 ```
 
-### 2. Frontend Dashboard (Next.js + React Leaflet)
+### 2. Frontend Dashboard (Next.js + local vector map)
 
 The easiest way to start the frontend is to open the terminal directly inside the folder:
 
@@ -149,3 +149,49 @@ LogiHub is developed by a high-performing 3-person engineering team structured u
 - **Group C (Segmentation, Synthesis & Business Case)**: Product family heuristics, role assignment engine, business-cockpit reporting, and executive summary generation.
 
 *For detailed team guides, deliverables, and role specifications, please refer to the onboarding packages in the [docs/](file:///c:/Users/PC/Downloads/LogiHub_Project_Archive/docs) directory.*
+
+## Cyclic inventory simulation and learning
+
+The standalone [inventory engine](logihub_application_code/backend/engine_inventory/README.md)
+adds validated synthetic cyclic demand, a single-hub, single-SKU zero-lead-time
+lost-sales simulator, HQL/Meta-HQL learners, and fixed/cyclic base-stock baselines.
+It supports carrying stock across cycles or zero-salvage disposal at cycle
+boundaries, with separate policy feedback and privileged evaluation logs.
+Paired-seed experiments export costs, diagnostics, CSV summaries and optional
+plots, with explicit paper/practical confidence settings.
+
+The canonical UI at `/LogiHub.html` now matches the deployed Vercel interface;
+`/` redirects there. Its sidebar includes **Inventory**, which connects to
+`/api/inventory` in FastAPI. The previous dashboard and all its existing tools
+remain available at `/workbench`, linked from the main UI.
+Select a precomputed S0–S8 network or a live/saved optimizer scenario, a
+warehouse, an eligible sample SKU, and HQL or Meta-HQL. Runs show stock, orders,
+daily/cumulative holding and lost-sales costs, progress, saved history, and CSV
+export. Each simulation still covers one warehouse and one SKU with synthetic
+demand and zero lead time. Network transport/opening costs remain separate.
+
+Choose **Compare policies** inside Inventory to evaluate HQL/Meta-HQL against
+no replenishment, fitted fixed base stock, and cyclic quantile baselines. All
+eight evaluations per seed share the selected warehouse/SKU demand path.
+Enter up to 20 evaluation seeds (five by default) to see mean costs, sample
+standard deviations, and 95% Student-t confidence intervals. Episodic and
+continuous results have separate metric tables and mean cost curves with
+optional pointwise CI bands. Baselines use a fixed earlier training stream
+whose seed is excluded from evaluation. Comparisons support background
+progress, saved history, and metric CSV export including uncertainty columns.
+
+Both interfaces' Network Map uses bundled Natural Earth vector geometry with zoom, pan,
+warehouse selection, and allocation lines; runtime tile servers and Leaflet
+marker downloads are no longer required. See the
+[map data notes](logihub_application_code/frontend/src/data/README.md).
+
+From the repository root, run its tests with
+`python -m pytest -q`.
+
+From `logihub_application_code/frontend`, run `npm run build` and
+`npm run test:e2e` for the dashboard integration checks. The browser tests use
+installed Google Chrome and start local backend/frontend servers when needed.
+API details and model limitations are documented in the
+[inventory engine guide](logihub_application_code/backend/engine_inventory/README.md#fastapi-and-dashboard).
+See the [frontend guide](logihub_application_code/frontend/README.md) for UI source
+provenance, routes, public API configuration and Vercel build instructions.

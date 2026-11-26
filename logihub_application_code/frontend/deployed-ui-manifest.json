@@ -1,0 +1,86 @@
+{
+  "upstream_commit": "76d4209a97c057bd6a5c06f0a186698dea40edf9",
+  "deployment": "https://logihub-scm-snu.vercel.app/LogiHub.html",
+  "files": [
+    {
+      "path": "logihub_application_code/frontend/public/LogiHub.html",
+      "git_blob_sha": "b933b0890e927562f33893ee37a87c483b0d47f0",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/api-bridge.js",
+      "git_blob_sha": "cec30b8c3121c6705ffe8ac1cf1a54b572f33681",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/app-v2.jsx",
+      "git_blob_sha": "43ef03d9c3f19a40e348907567bbf81ae678d64e",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/data.js",
+      "git_blob_sha": "8ea12d1edf5a59e43776dd05cd7247ef3a369ab8",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-engine.jsx",
+      "git_blob_sha": "9af15399e8afa7e9b18359d1a40d593a99526d55",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-onboard.jsx",
+      "git_blob_sha": "55842d2a1d715891fe5b68cceffbe3366ef33316",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-report.jsx",
+      "git_blob_sha": "fcdf8cf87cd5ab8ae8e4a13c58c9a3f9146cd419",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-system.jsx",
+      "git_blob_sha": "e4a6321ef2c78fc28c3d41bf250418b0c039fb89",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-v2-decision.jsx",
+      "git_blob_sha": "a22e13f1fbe4fcbac676ec76ca1c8ea01959c905",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-v2-explore.jsx",
+      "git_blob_sha": "bf6a5478c8190a892079c69b7017dbcc15b35df6",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/pages-v2-setup.jsx",
+      "git_blob_sha": "105db608d5932d6bea804b9499a5c579d9388779",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/shell-v2.jsx",
+      "git_blob_sha": "1ff051d3fee52e84d628741c858bd1b5ab116463",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/shell.jsx",
+      "git_blob_sha": "686ae2ab84ef63a9d28550f17f7a3cf516747992",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/styles-v2.css",
+      "git_blob_sha": "c4a20373796fdde82e7d9512ca5e1c7c8ee924a6",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/public/styles.css",
+      "git_blob_sha": "2357d717a0dc7f302bf6c284cca65cf6c5c65322",
+      "verified_live": true
+    },
+    {
+      "path": "logihub_application_code/frontend/vercel.json",
+      "git_blob_sha": "d62c249bf3ab37de1da57c033ff37260171d22cd",
+      "verified_live": false
+    }
+  ]
+}

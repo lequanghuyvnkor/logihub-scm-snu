@@ -30,3 +30,13 @@ Thumbs.db
 # Raw Data and Excel
 logistics_hub_research/data_raw/
 *.xlsx
+
+# Local inventory run database and SQLite sidecars
+.codegraph/
+.vercel/
+logihub_application_code/frontend/.vercel/
+output/inventory_runs/
+output/ui-sync/
+logihub_application_code/frontend/test-results/
+logihub_application_code/frontend/playwright-report/
+logihub_application_code/frontend/public/compiled/

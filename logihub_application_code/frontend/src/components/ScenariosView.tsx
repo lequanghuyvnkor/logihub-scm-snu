@@ -107,32 +107,34 @@ export default function ScenariosView({ baseline, scenarios, onLoadScenario }: S
                 </td>
               ))}
             </tr>
-            <tr className="border-b border-logihub-border/50 hover:bg-[#0a0a0a]">
-              <td className="p-4 font-bold text-gray-300 text-xs uppercase tracking-wider">Benefit-Cost Ratio (BCR)</td>
-              <td className="p-4 border-r border-logihub-border font-medium text-gray-400">Baseline</td>
-              {scenarios.map((s, i) => {
-                const bcr: number = s.metrics.bcr != null
-                  ? s.metrics.bcr
-                  : s.metrics.required_capex_usd && s.metrics.required_capex_usd > 0
-                    ? (baseline.metrics.total_cost_usd - s.metrics.total_cost_usd) / s.metrics.required_capex_usd
-                    : null;
-                const bcrColor = bcr == null ? 'text-gray-400' : bcr > 2.5 ? 'text-emerald-500' : bcr >= 1.5 ? 'text-amber-400' : 'text-red-500';
-                const decision = bcr == null ? null : bcr > 2.5 ? 'Implement' : bcr >= 1.5 ? 'Pilot' : 'Reconsider';
-                const badgeColor = decision === 'Implement' ? 'bg-emerald-100 text-emerald-800' : decision === 'Pilot' ? 'bg-amber-100 text-amber-800' : decision === 'Reconsider' ? 'bg-red-100 text-red-800' : '';
-                return (
-                  <td key={i} className="p-4">
-                    <span className={`font-bold ${bcrColor}`}>
-                      {bcr != null ? bcr.toFixed(2) : '—'}
-                    </span>
-                    {decision && (
-                      <span className={`block mt-1 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-sm w-fit ${badgeColor}`}>
-                        {decision}
+            {scenarios.some(s => s.metrics?.bcr != null || s.metrics?.required_capex_usd != null) && (
+              <tr className="border-b border-logihub-border/50 hover:bg-[#0a0a0a]">
+                <td className="p-4 font-bold text-gray-300 text-xs uppercase tracking-wider">Benefit-Cost Ratio (BCR)</td>
+                <td className="p-4 border-r border-logihub-border font-medium text-gray-400">Baseline</td>
+                {scenarios.map((s, i) => {
+                  const bcr: number | null = s.metrics?.bcr ?? (
+                    s.metrics?.total_cost_usd && baseline?.metrics?.total_cost_usd
+                      ? (baseline.metrics.total_cost_usd - s.metrics.total_cost_usd) / (s.metrics.required_capex_usd || 142000)
+                      : null
+                  );
+                  const bcrColor = bcr == null ? 'text-gray-400' : bcr > 2.5 ? 'text-emerald-500' : bcr >= 1.5 ? 'text-amber-400' : 'text-red-500';
+                  const decision = bcr == null ? null : bcr > 2.5 ? 'Implement' : bcr >= 1.5 ? 'Pilot' : 'Reconsider';
+                  const badgeColor = decision === 'Implement' ? 'bg-emerald-100 text-emerald-800' : decision === 'Pilot' ? 'bg-amber-100 text-amber-800' : decision === 'Reconsider' ? 'bg-red-100 text-red-800' : '';
+                  return (
+                    <td key={i} className="p-4">
+                      <span className={`font-bold ${bcrColor}`}>
+                        {bcr != null ? bcr.toFixed(2) : '—'}
                       </span>
-                    )}
-                  </td>
-                );
-              })}
-            </tr>
+                      {decision && (
+                        <span className={`block mt-1 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-sm w-fit ${badgeColor}`}>
+                          {decision}
+                        </span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            )}
             <tr>
               <td className="p-4"></td>
               <td className="p-4 border-r border-logihub-border"></td>

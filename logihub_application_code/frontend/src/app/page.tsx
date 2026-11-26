@@ -1,13 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { LayoutDashboard, Map as MapIcon, GitCompare, BarChart3, Presentation, AlertTriangle, Save, FolderOpen, Zap, Cpu } from "lucide-react";
+import { LayoutDashboard, Map as MapIcon, GitCompare, Boxes, Presentation, AlertTriangle, Save, FolderOpen, Zap, Cpu, ShieldCheck } from "lucide-react";
 import DataUpload from "@/components/DataUpload";
 import MapViewer from "@/components/MapViewer";
 import OptimizerWizard from "@/components/OptimizerWizard";
 import DashboardView from "@/components/DashboardView";
 import ScenariosView from "@/components/ScenariosView";
 import BusinessCaseView from "@/components/BusinessCaseView";
+import AnalysisView from "@/components/AnalysisView";
+import InventoryView from "@/components/InventoryView";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -21,7 +24,7 @@ export default function Home() {
 
   const fetchBaseline = async () => {
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
       const response = await fetch(`${API_URL}/api/network/baseline`);
       if (response.ok) {
         const data = await response.json();
@@ -37,9 +40,26 @@ export default function Home() {
     }
   };
 
+  const fetchPrecomputedScenarios = async () => {
+    try {
+      const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+      const response = await fetch(`${API_URL}/api/scenarios/precomputed`);
+      if (response.ok) {
+        const data = await response.json();
+        const scenarios = data.data.scenarios;
+        setSavedScenarios(scenarios);
+        const recommended = scenarios.find((s: any) => s.scenario_id === 'S3') || scenarios[0];
+        setCurrentScenario(recommended);
+      }
+    } catch (e) {
+      console.error("Failed to fetch precomputed scenarios", e);
+    }
+  };
+
   const handleUploadSuccess = () => {
     setIsDataLoaded(true);
     fetchBaseline();
+    fetchPrecomputedScenarios();
   };
 
   const handleOptimizationComplete = (data: any, scenarioName: string) => {
@@ -60,13 +80,15 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden font-sans text-foreground">
+    <div className="min-h-screen bg-background relative overflow-x-clip font-sans text-foreground">
       {/* Dynamic Background Glow */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-logihub-violet/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-logihub-neon/10 blur-[100px] pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-logihub-violet/10 blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-logihub-neon/10 blur-[100px]" />
+      </div>
       
       {/* Header Navigation - V2 Premium */}
-      <header className="glass-panel border-b border-logihub-border px-8 flex items-center justify-between sticky top-0 z-30">
+      <header className="glass-panel border-b border-logihub-border px-5 lg:px-8 flex flex-wrap gap-3 items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-5 py-5">
           <div className="relative flex items-center justify-center">
             <div className="absolute inset-0 bg-logihub-neon/30 blur-md rounded-full" />
@@ -82,35 +104,39 @@ export default function Home() {
           </div>
         </div>
         
-        <nav className="flex h-full gap-2">
+        <nav className="flex max-w-full h-full gap-1 overflow-x-auto">
+          <ThemeToggle />
+          <a href="/LogiHub.html" className="shrink-0 px-3 py-5 text-sm font-semibold text-cyan-300 hover:text-white">Main UI</a>
           {[
             { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
             { id: "map", label: "Network Map", icon: MapIcon },
+            { id: "inventory", label: "Inventory", icon: Boxes },
             { id: "scenarios", label: "Scenarios", icon: GitCompare, count: savedScenarios.length },
+            { id: "analysis", label: "Analysis", icon: ShieldCheck },
             { id: "business_case", label: "Business Case", icon: Presentation }
           ].map(tab => (
-            <button 
+            <button
               key={tab.id}
               onClick={() => {
-                if (tab.id !== "dashboard" && tab.id !== "map" && !isDataLoaded) return;
-                if (tab.id === "business_case" && savedScenarios.length === 0) return;
+                if (tab.id !== "dashboard" && tab.id !== "map" && tab.id !== "inventory" && !isDataLoaded) return;
+                if (tab.id === "business_case" && savedScenarios.length === 0 && !isDataLoaded) return;
                 setActiveTab(tab.id);
               }}
-              className={`relative flex items-center gap-2 px-6 py-5 text-sm font-semibold transition-all duration-300
-                ${activeTab === tab.id 
-                  ? "text-logihub-neon bg-white/[0.03]" 
+              className={`relative flex shrink-0 items-center gap-2 px-3 lg:px-4 py-5 text-sm font-semibold transition-all duration-300
+                ${activeTab === tab.id
+                  ? "text-logihub-neon bg-white/[0.03]"
                   : "text-gray-400 hover:text-white hover:bg-white/[0.02]"
                 }
-                ${(!isDataLoaded && tab.id !== "dashboard" && tab.id !== "map") || (tab.id === "business_case" && savedScenarios.length === 0) 
+                ${(!isDataLoaded && tab.id !== "dashboard" && tab.id !== "map" && tab.id !== "inventory") || (tab.id === "business_case" && savedScenarios.length === 0 && !isDataLoaded)
                   ? "opacity-30 cursor-not-allowed" : ""
                 }
               `}
             >
               <tab.icon className={`w-4 h-4 ${activeTab === tab.id ? "text-logihub-neon" : ""}`} /> 
               {tab.label}
-              {tab.count > 0 && (
+              {(tab as any).count > 0 && (
                 <span className="ml-2 px-2 py-0.5 text-[10px] bg-logihub-violet/20 text-logihub-violet border border-logihub-violet/30 rounded-full font-bold">
-                  {tab.count}
+                  {(tab as any).count}
                 </span>
               )}
               {activeTab === tab.id && (
@@ -125,7 +151,7 @@ export default function Home() {
       <main className="flex-1 p-8 flex flex-col lg:flex-row gap-8 max-w-[1920px] mx-auto w-full relative z-10">
         
         {/* Left Sidebar - The Cockpit Controls */}
-        <div className="w-full lg:w-[420px] flex flex-col gap-6 shrink-0">
+        {activeTab !== "inventory" && <div className="w-full lg:w-[360px] flex flex-col gap-6 shrink-0">
           
           {/* 1. Data Status */}
           <div className="glass-panel rounded-2xl overflow-hidden group hover:border-logihub-neon/30 transition-colors duration-500">
@@ -186,22 +212,26 @@ export default function Home() {
               />
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* Right Content Area (Dashboard or Map) */}
-        <div className="flex-1 flex flex-col min-h-[800px]">
+        <div className="min-w-0 flex-1 flex flex-col min-h-[800px]">
+          {activeTab === "inventory" && <InventoryView scenarios={savedScenarios} candidateHubs={allHubsData} preferredNetworkId={currentScenario?.scenario_id} />}
           {activeTab === "dashboard" && (
             <DashboardView baseline={baselineData} optimized={currentScenario} />
           )}
           {activeTab === "scenarios" && (
             <ScenariosView baseline={baselineData} scenarios={savedScenarios} onLoadScenario={(s) => {setCurrentScenario(s); setActiveTab("dashboard");}} />
           )}
+          {activeTab === "analysis" && (
+            <AnalysisView />
+          )}
           {activeTab === "business_case" && (
             <BusinessCaseView baseline={baselineData} recommendedScenario={currentScenario || savedScenarios[0]} />
           )}
           {activeTab === "map" && (
             <div className="flex-1 glass-panel rounded-2xl flex flex-col overflow-hidden border border-logihub-border">
-              <div className="px-6 py-5 border-b border-logihub-border flex justify-between items-center bg-black/40">
+              <div className="px-6 py-5 border-b border-logihub-border flex flex-wrap gap-3 justify-between items-center bg-black/40">
                 <div>
                   <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
                     <MapIcon className="w-5 h-5 text-logihub-neon" /> DIGITAL TWIN

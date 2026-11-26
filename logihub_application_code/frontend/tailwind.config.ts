@@ -9,20 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#050505",
-        foreground: "#FAFAFA",
+        background: "rgb(var(--ui-bg) / <alpha-value>)",
+        foreground: "rgb(var(--ui-fg) / <alpha-value>)",
         logihub: {
-          900: "#0A0A0A",
-          800: "#121212",
-          700: "#1A1A1A",
-          dark: "#0F1115",
-          panel: "#161920",
-          border: "#2A2E39",
-          neon: "#00E5FF",
-          violet: "#8A2BE2",
-          success: "#00E676",
-          warning: "#FFEA00",
-          danger: "#FF1744"
+          900: "rgb(var(--ui-900) / <alpha-value>)",
+          800: "rgb(var(--ui-800) / <alpha-value>)",
+          700: "rgb(var(--ui-700) / <alpha-value>)",
+          dark: "rgb(var(--ui-dark) / <alpha-value>)",
+          panel: "rgb(var(--ui-panel) / <alpha-value>)",
+          border: "rgb(var(--ui-border) / <alpha-value>)",
+          neon: "rgb(var(--ui-neon) / <alpha-value>)",
+          violet: "rgb(var(--ui-violet) / <alpha-value>)",
+          success: "rgb(var(--ui-success) / <alpha-value>)",
+          warning: "rgb(var(--ui-warning) / <alpha-value>)",
+          danger: "rgb(var(--ui-danger) / <alpha-value>)"
         }
       },
       backgroundImage: {

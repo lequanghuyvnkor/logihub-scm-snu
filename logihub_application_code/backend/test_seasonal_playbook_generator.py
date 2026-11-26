@@ -35,21 +35,21 @@ MOCKS = HERE / "mocks"
 
 def _sample_demand() -> pd.DataFrame:
     """Synthetic monthly_demand_by_region_product with planted peaks:
-       Q1 mobile_launch, Jul/Aug bulky_appliance, Nov finished_goods.
+       Q1 Durables_Electronics, Jul/Aug Industrial_Materials, Nov FMCG_Packaged.
     """
     rows = []
     months = [f"2023-{m:02d}" for m in range(1, 13)]
     for region in ["Seoul", "Busan"]:
-        for fam in ["mobile_launch", "bulky_appliance", "finished_goods"]:
+        for fam in ["Durables_Electronics", "Industrial_Materials", "FMCG_Packaged"]:
             for m in months:
                 mm = int(m.split("-")[1])
-                if fam == "mobile_launch" and mm == 2:
+                if fam == "Durables_Electronics" and mm == 2:
                     idx = 1.50
-                elif fam == "mobile_launch" and mm == 3:
+                elif fam == "Durables_Electronics" and mm == 3:
                     idx = 1.42      # consecutive — should merge with Feb
-                elif fam == "bulky_appliance" and mm in (7, 8):
+                elif fam == "Industrial_Materials" and mm in (7, 8):
                     idx = 1.35
-                elif fam == "finished_goods" and mm == 11:
+                elif fam == "FMCG_Packaged" and mm == 11:
                     idx = 1.25
                 else:
                     idx = 0.95
@@ -73,13 +73,13 @@ def test_detect_peaks_returns_only_above_threshold():
 
 def test_event_name_is_data_driven_not_branded():
     """Event names must come from observation, NOT a hardcoded catalog."""
-    name1 = _generate_event_name(["2023-02"], "mobile_launch")
-    name2 = _generate_event_name(["2023-02", "2023-03"], "mobile_launch")
-    name3 = _generate_event_name(["2023-07", "2023-08"], "bulky_appliance")
+    name1 = _generate_event_name(["2023-02"], "Durables_Electronics")
+    name2 = _generate_event_name(["2023-02", "2023-03"], "Durables_Electronics")
+    name3 = _generate_event_name(["2023-07", "2023-08"], "Industrial_Materials")
 
-    assert name1 == "M02_mobile_launch_peak_window"
-    assert name2 == "M02-M03_mobile_launch_peak_window"
-    assert name3 == "M07-M08_bulky_appliance_peak_window"
+    assert name1 == "M02_Durables_Electronics_peak_window"
+    assert name2 == "M02-M03_Durables_Electronics_peak_window"
+    assert name3 == "M07-M08_Industrial_Materials_peak_window"
 
     # Critical: must NOT contain brand names or industry-specific tokens.
     for n in (name1, name2, name3):
@@ -89,27 +89,25 @@ def test_event_name_is_data_driven_not_branded():
 
 
 def test_group_into_windows_merges_consecutive_months():
-    """Feb + Mar mobile_launch should merge into one window; Jul + Aug bulky
-    should merge; Feb mobile and Jul bulky stay separate."""
+    """Consecutive peaks merge within each product family."""
     df = _sample_demand()
     peaks = _detect_peaks(df, 1.20)
     windows = _group_into_windows(peaks)
     families = sorted(w["product_family"] for w in windows)
-    assert families == ["bulky_appliance", "finished_goods", "mobile_launch"]
+    assert families == ["Durables_Electronics", "FMCG_Packaged", "Industrial_Materials"]
 
     by_family = {w["product_family"]: w for w in windows}
-    assert by_family["mobile_launch"]["months"] == ["2023-02", "2023-03"]
-    assert by_family["bulky_appliance"]["months"] == ["2023-07", "2023-08"]
-    assert by_family["finished_goods"]["months"] == ["2023-11"]
+    assert by_family["Durables_Electronics"]["months"] == ["2023-02", "2023-03"]
+    assert by_family["Industrial_Materials"]["months"] == ["2023-07", "2023-08"]
+    assert by_family["FMCG_Packaged"]["months"] == ["2023-11"]
 
 
 def test_profiles_cover_all_contract_product_families():
     """Every productFamily enum value must have a default profile so the
     generator can never encounter an unmapped family on real data."""
-    contract_families = {
-        "mobile_launch", "bulky_appliance", "high_value_secure",
-        "finished_goods", "spare_parts", "ecommerce_small", "general_cargo",
-    }
+    schema_path = HERE.resolve().parents[1] / "engine_contract.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    contract_families = set(schema["definitions"]["productFamily"]["enum"])
     assert set(PRODUCT_FAMILY_PROFILES_DEFAULT.keys()) == contract_families
 
 

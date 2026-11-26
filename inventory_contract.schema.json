@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "DemandRecord": {
+      "additionalProperties": false,
+      "description": "Simulator-only true demand; never included in policy feedback.",
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "demand_qty": {
+          "minimum": 0,
+          "title": "Demand Qty",
+          "type": "number"
+        }
+      },
+      "required": [
+        "date",
+        "demand_qty"
+      ],
+      "title": "DemandRecord",
+      "type": "object"
+    },
+    "InventoryConfig": {
+      "additionalProperties": false,
+      "description": "One hub, one SKU, daily periods, and instantaneous replenishment.\n\nQuantity and cost units are shared by all records in the scenario. Inventory\ncapacity is a stock bound, not the annual throughput in the location solver.\nEpisodic disposal has zero salvage value and occurs after holding is charged.",
+      "properties": {
+        "hub_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Hub Id",
+          "type": "string"
+        },
+        "sku_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Sku Id",
+          "type": "string"
+        },
+        "unit": {
+          "default": "unit",
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "default": "USD",
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Currency",
+          "type": "string"
+        },
+        "period_unit": {
+          "const": "day",
+          "default": "day",
+          "title": "Period Unit",
+          "type": "string"
+        },
+        "cycle_length": {
+          "exclusiveMinimum": 0,
+          "title": "Cycle Length",
+          "type": "integer"
+        },
+        "lead_time_periods": {
+          "default": 0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Lead Time Periods",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "continuous",
+          "enum": [
+            "continuous",
+            "episodic"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "max_inventory": {
+          "exclusiveMinimum": 0,
+          "title": "Max Inventory",
+          "type": "number"
+        },
+        "initial_inventory": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Initial Inventory",
+          "type": "number"
+        },
+        "holding_cost_per_unit_period": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Holding Cost Per Unit Period",
+          "type": "number"
+        },
+        "lost_sales_penalty_per_unit": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Lost Sales Penalty Per Unit",
+          "type": "number"
+        }
+      },
+      "required": [
+        "hub_id",
+        "sku_id",
+        "cycle_length",
+        "max_inventory"
+      ],
+      "title": "InventoryConfig",
+      "type": "object"
+    },
+    "SyntheticDemandSpec": {
+      "additionalProperties": false,
+      "description": "D_t = max(0, pattern[h] + Uniform(-noise, noise)), independently per day.\n\nClipping at zero means pattern values are not necessarily distribution means.\nThis is a synthetic cyclic model, not an exact reproduction of paper results.",
+      "properties": {
+        "distribution": {
+          "const": "clipped_uniform_v1",
+          "default": "clipped_uniform_v1",
+          "title": "Distribution",
+          "type": "string"
+        },
+        "seed": {
+          "default": 42,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "start_date": {
+          "default": "2023-01-01",
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "cycles": {
+          "default": 4,
+          "exclusiveMinimum": 0,
+          "title": "Cycles",
+          "type": "integer"
+        },
+        "demand_pattern": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Demand Pattern",
+          "type": "array"
+        },
+        "noise_half_width": {
+          "default": 1.0,
+          "minimum": 0,
+          "title": "Noise Half Width",
+          "type": "number"
+        }
+      },
+      "required": [
+        "demand_pattern"
+      ],
+      "title": "SyntheticDemandSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Synthetic inventory input, separate from LogiHub's locked engine contract.\n\nRuntime validation additionally checks stock bounds, consecutive dates, and\nconsistency of optional generation metadata; these cross-field conditions\nare not fully expressible in the exported JSON Schema.",
+  "properties": {
+    "schema_version": {
+      "const": "inventory-v1.0",
+      "default": "inventory-v1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "const": "synthetic",
+      "default": "synthetic",
+      "title": "Source",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/InventoryConfig"
+    },
+    "demand": {
+      "items": {
+        "$ref": "#/$defs/DemandRecord"
+      },
+      "minItems": 1,
+      "title": "Demand",
+      "type": "array"
+    },
+    "generation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SyntheticDemandSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "config",
+    "demand"
+  ],
+  "title": "InventoryScenario",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://logihub-intelligence.local/schemas/inventory_contract_v1_0.schema.json"
+}

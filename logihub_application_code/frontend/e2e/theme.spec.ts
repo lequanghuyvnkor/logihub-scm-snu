@@ -45,6 +45,7 @@ test("light keeps only the menu dark; Inventory, map and comparison follow toggl
   await expect(frameFor(page).locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Switch to light mode", exact: true }).click();
   await expect(frameFor(page).locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(frameFor(page).getByRole("button", { name: "Run simulation", exact: true })).toBeEnabled();
   await page.screenshot({ path: resolve("../../output/ui/theme-light.png"), fullPage: true });
 });
 

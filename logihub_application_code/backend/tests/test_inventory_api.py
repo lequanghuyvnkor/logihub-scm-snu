@@ -21,7 +21,7 @@ from engine_inventory.comparison import InventoryComparisonRequest, prepare_inve
 
 
 def request_payload(**changes):
-    payload = dict(network_id="S3", hub_id="GG_METRO", sku_id="DEMO_ELECTRONICS",
+    payload = dict(network_id="S1", hub_id="GG_METRO", sku_id="DEMO_ELECTRONICS",
                    policy="meta_hql", cycles=3, seed=42, action_count=11)
     payload.update(changes)
     return payload
@@ -69,7 +69,7 @@ def test_catalog_has_network_hub_sku_relationships_and_region_coordinates(api):
 
 def test_changing_network_changes_selected_hubs_synthetic_demand():
     first, first_context = prepare_inventory_run(InventoryRunRequest(**request_payload(
-        network_id="S0", sku_id="DEMO_FMCG")))
+        network_id="S2", sku_id="DEMO_FMCG")))
     second, second_context = prepare_inventory_run(InventoryRunRequest(**request_payload(
         network_id="S1", sku_id="DEMO_FMCG")))
     assert first_context["allocation_share"] != second_context["allocation_share"]

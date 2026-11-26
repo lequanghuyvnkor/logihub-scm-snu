@@ -1,4 +1,4 @@
-@import "../../../public/styles-theme.css";
+@import "../../public/styles-theme.css";
 
 :root {
   --bg: #f5f7fb; --surface: #fff; --surface-2: #f0f4f8; --surface-3: #e7eef5;

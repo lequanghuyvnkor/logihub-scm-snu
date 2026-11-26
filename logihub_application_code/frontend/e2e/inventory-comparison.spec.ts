@@ -134,7 +134,7 @@ test("invalid seed lists and excessive combined cycles are rejected before submi
 
 test("legacy single-seed history restores without invented uncertainty", async ({ page, request }) => {
   const response = await request.post("http://127.0.0.1:8000/api/inventory/comparisons", { data: {
-    network_id: "S3", hub_id: "GG_METRO", sku_id: "DEMO_FMCG", seed: 23,
+    network_id: "S1", hub_id: "GG_METRO", sku_id: "DEMO_FMCG", seed: 23,
     cycles: 3, action_count: 5, training_cycles: 2, training_seed: 1000003,
   } });
   expect(response.status()).toBe(202);
@@ -153,7 +153,7 @@ test("legacy single-seed history restores without invented uncertainty", async (
   for (const row of legacy.result.curves) for (const key of Object.keys(row)) if (key.startsWith("ci95_")) delete row[key];
   await page.route(`**/api/inventory/comparisons/${id}`, route => route.fulfill({ json: { status: "success", data: legacy } }));
   await openComparison(page);
-  await page.getByRole("button", { name: /S3 · 3 hubs · GG_METRO/ }).first().click();
+  await page.getByRole("button", { name: /S1 · 3 hubs · GG_METRO/ }).first().click();
   await expect(page.getByRole("table", { name: "Continuous policy metrics", exact: true })).toBeVisible();
   await expect(page.getByLabel("Evaluation seeds", { exact: true })).toHaveValue("23");
   await expect(page.getByLabel("Show 95% CI", { exact: true })).toBeDisabled();

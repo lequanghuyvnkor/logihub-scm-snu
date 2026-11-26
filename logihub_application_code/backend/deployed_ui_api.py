@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 from fastapi import APIRouter, Form, HTTPException
 
-from engine_inventory.region_names import ENGLISH_BY_CODE
+from engine_inventory.region_names import region_id_for_code
 from models import run_p_median, run_cflp, run_uflp, run_mclp
 from utils import compute_distance_matrix
 
@@ -25,21 +25,34 @@ SCENARIO_CONFIGS = (
 )
 
 
-def load_deployed_defaults():
-    base = Path(__file__).parent / "mocks"
-    raw = pd.read_csv(base / "group_B_data" / "candidate_hubs.csv")
+def _build_hubs_df(group_b_dir):
+    raw = pd.read_csv(Path(group_b_dir) / "candidate_hubs.csv")
     hubs = raw.rename(columns={"hub_name": "company_name", "effective_capacity": "capacity_tons",
                                "fixed_cost_usd_per_year": "fixed_cost"}).copy()
     hubs["storage_item"] = hubs["eligible_product_families"]
-    weights = pd.read_csv(base / "group_A_data" / "regional_demand.csv")
-    weights["region_id"] = weights["region_code"].map(ENGLISH_BY_CODE)
-    master = pd.read_csv(base / "group_A_data" / "region_master.csv")
+    return hubs
+
+
+def _build_demand_df(group_a_dir, demand_scale=1.0):
+    if demand_scale <= 0:
+        raise ValueError("demand_scale must be positive")
+    weights = pd.read_csv(Path(group_a_dir) / "regional_demand.csv")
+    weights["region_id"] = weights["region_code"].map(region_id_for_code)
+    master = pd.read_csv(Path(group_a_dir) / "region_master.csv")
     demand = weights.merge(master[["region_id", "lat", "lon"]], on="region_id", validate="one_to_one")
-    total_weight, total_capacity = float(demand["demand_weight_ton"].sum()), float(hubs["capacity_tons"].sum())
+    demand["demand_tons"] = demand["demand_weight_ton"] / demand_scale
+    return demand[["region_id", "lat", "lon", "demand_tons"]].copy()
+
+
+def load_deployed_defaults():
+    base = Path(__file__).parent / "mocks"
+    hubs = _build_hubs_df(base / "group_B_data")
+    demand = _build_demand_df(base / "group_A_data")
+    total_weight, total_capacity = float(demand["demand_tons"].sum()), float(hubs["capacity_tons"].sum())
     if total_weight <= 0 or total_capacity <= 0:
         raise ValueError("default demand and hub capacity must be positive")
     scale = total_weight / (total_capacity * 0.8)
-    demand["demand_tons"] = demand["demand_weight_ton"] / scale
+    demand["demand_tons"] /= scale
     demand = demand[["region_id", "lat", "lon", "demand_tons"]].copy()
     return demand, hubs, compute_distance_matrix(demand, hubs)
 

@@ -21,10 +21,10 @@ async function openInventory(page: Page) {
 
 test("pinned deployed pages, styles and vendored runtimes retain their verified source", async () => {
   const manifest = JSON.parse(readFileSync("deployed-ui-manifest.json", "utf8"));
-  const integrated = new Set(["LogiHub.html", "api-bridge.js", "app-v2.jsx", "shell-v2.jsx", "pages-engine.jsx", "pages-v2-decision.jsx"]);
+  const integrated = new Set(["LogiHub.html", "api-bridge.js", "app-v2.jsx", "shell-v2.jsx", "pages-engine.jsx", "pages-v2-decision.jsx", "vercel.json"]);
   for (const file of manifest.files) {
     if (integrated.has(basename(file.path))) continue;
-    const bytes = readFileSync(resolve("../..", file.path));
+    const bytes = Buffer.from(readFileSync(resolve("../..", file.path), "utf8").replace(/\r\n/g, "\n"));
     const sha = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
     expect(sha, file.path).toBe(file.git_blob_sha);
   }
@@ -67,8 +67,8 @@ test("canonical Inventory runs both stock modes with charts, CSV and persisted h
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   const frame = await openInventory(page);
-  await frame.getByLabel("Network scenario").selectOption("S3");
-  await expect(frame.getByText(/Synthetic SKU demand.*S3.*catalog network/)).toBeVisible();
+  await frame.getByLabel("Network scenario").selectOption("S2");
+  await expect(frame.getByText(/Synthetic SKU demand.*S2.*catalog network/)).toBeVisible();
   await frame.getByLabel("Warehouse", { exact: true }).selectOption("GG_METRO");
   await frame.getByLabel("SKU", { exact: true }).selectOption("DEMO_FMCG");
   await frame.getByLabel("Cycles", { exact: true }).fill("5");
@@ -89,7 +89,7 @@ test("canonical Inventory runs both stock modes with charts, CSV and persisted h
   await frame.getByRole("button", { name: "Export CSV", exact: true }).click();
   expect((await download).suggestedFilename()).toMatch(/^inventory-.*\.csv$/);
   await page.reload();
-  await expect(inventoryFrame(page).getByRole("button", { name: /S3 ·.*hubs · GG_METRO/ }).first()).toBeVisible();
+  await expect(inventoryFrame(page).getByRole("button", { name: /S2 ·.*hubs · GG_METRO/ }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 

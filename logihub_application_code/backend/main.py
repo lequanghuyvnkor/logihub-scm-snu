@@ -11,9 +11,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 from utils import compute_distance_matrix
 from models import run_p_median, run_cflp, run_baseline, run_uflp, run_mclp
 from inventory_api import router as inventory_router, inventory_lifespan
-from deployed_ui_api import create_deployed_ui_router
+from deployed_ui_api import create_deployed_ui_router, _build_demand_df, _build_hubs_df
+from engine_inventory.region_names import region_id_for_code
 
-app = FastAPI(title="LogiHub Intelligence API", version="1.0.0", lifespan=inventory_lifespan)
+app = FastAPI(title="LogiHub Intelligence API", version="1.1.0", lifespan=inventory_lifespan)
 app.include_router(inventory_router)
 
 app.add_middleware(
@@ -101,14 +102,19 @@ async def get_all_hubs():
     try:
         # Return lightweight representation
         df = DATA_STORE["hubs"]
-        hubs_list = df[['hub_id', 'lat', 'lon', 'company_name', 'storage_item']].to_dict('records')
+        fields = [name for name in ['hub_id', 'lat', 'lon', 'company_name', 'storage_item', 'capacity_tons',
+                                   'fixed_cost', 'eligible_product_families', 'hub_type', 'region_id'] if name in df.columns]
+        hubs_list = df[fields].to_dict('records')
         return {"status": "success", "data": {"hubs": hubs_list}}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 def filter_hubs(df_hubs, storage_type):
     if storage_type and storage_type != "All":
-        filtered = df_hubs[df_hubs['storage_item'] == storage_type]
+        compatible = df_hubs['storage_item'].fillna('').astype(str).str.split('|').map(lambda items: storage_type in items)
+        if 'hub_type' in df_hubs:
+            compatible |= df_hubs['hub_type'].eq(storage_type)
+        filtered = df_hubs[compatible]
         if len(filtered) == 0:
             raise ValueError(f"No hubs found for storage type: {storage_type}")
         return filtered
@@ -206,7 +212,7 @@ async def load_mock_data():
 
         # 2. Load regional demand and map Korean names to English region_id
         regional_demand = pd.read_csv(mocks_dir / "group_A_data" / "regional_demand.csv")
-        regional_demand["region_id"] = regional_demand["region"].map(KOREAN_TO_ENGLISH)
+        regional_demand["region_id"] = regional_demand["region_code"].map(region_id_for_code)
         regional_demand = regional_demand.merge(region_master, on="region_id", how="left")
         regional_demand = regional_demand.rename(columns={"demand_weight_ton": "demand_tons"})
         # Scale down from raw millions-of-tons to manageable numbers

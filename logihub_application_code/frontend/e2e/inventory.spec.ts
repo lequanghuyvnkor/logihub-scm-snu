@@ -49,7 +49,7 @@ test("HQL mode discards at cycle boundaries and SKU choices follow the warehouse
   await page.goto("/workbench");
   await page.getByRole("button", { name: "Inventory", exact: true }).click();
   await expect(page.getByLabel("Network scenario").locator('option[value^="S"]')).toHaveCount(9);
-  await page.getByLabel("Network scenario").selectOption("S3");
+  await page.getByLabel("Network scenario").selectOption("S2");
   await page.getByLabel("Warehouse", { exact: true }).selectOption("GG_METRO");
   await page.getByLabel("SKU", { exact: true }).selectOption("DEMO_ELECTRONICS");
   await page.getByLabel("Learning policy").selectOption("hql");
@@ -62,7 +62,7 @@ test("HQL mode discards at cycle boundaries and SKU choices follow the warehouse
   expect(run.context.config.mode).toBe("episodic");
   expect(run.result.series.some((point: any) => point.period % 5 === 0 && point.discarded_qty > 0)).toBe(true);
   expect(run.result.series.every((point: any) => point.period % 5 === 0 || point.discarded_qty === 0)).toBe(true);
-  await page.getByLabel("Warehouse", { exact: true }).selectOption("BS_PORT");
+  await page.getByLabel("Warehouse", { exact: true }).selectOption("GW_BULKY");
   await expect(page.getByLabel("SKU", { exact: true }).locator('option[value="DEMO_ELECTRONICS"]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

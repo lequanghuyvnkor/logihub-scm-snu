@@ -12,9 +12,18 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Both interfaces use `NEXT_PUBLIC_API_URL`, defaulting
-to `http://localhost:8000`. Set it in `.env.local` before starting or building when
-using another API. `/api/ui-config` exposes this public setting to the HTML shell.
+Open http://localhost:3000. Both interfaces call `/api` on the same origin by
+default. Next.js proxies those requests to localhost:8000 in development and
+`https://logihub-scm-snu.onrender.com` in production. `API_UPSTREAM_URL` overrides
+the server-side target. `NEXT_PUBLIC_API_URL` is optional for a direct browser
+connection to another API; leave it empty for the proxy. `/api/ui-config` exposes
+the browser setting to the HTML shell. Local production tests should set
+`API_UPSTREAM_URL=http://127.0.0.1:8000` when building and starting Next.js.
+
+The theme button switches the entire page, Inventory, tables, charts and map.
+Light mode retains the dark sidebar and uses light content surfaces; dark mode
+uses dark surfaces throughout. The selection persists in localStorage and syncs
+across iframes, browser tabs and the workbench.
 
 ## Inventory and map integration
 
@@ -92,7 +101,12 @@ Browser tests use installed Google Chrome, cover both entry points and start loc
 servers when needed. `PLAYWRIGHT_CHANNEL` can select another installed channel.
 
 For Vercel use this frontend folder as the project root, the Next.js preset, and
-`npm run build`. Set `NEXT_PUBLIC_API_URL` to the externally hosted HTTPS FastAPI
-URL in the deployment environment and rebuild after changing it. The HTML shell
-and compiled Inventory use the same value. Backend API endpoints and its SQLite
-job store must be deployed separately. Building locally does not publish to Vercel.
+`npm run build`. The default production upstream is the existing Render service
+above. Remove any legacy `NEXT_PUBLIC_API_URL=http://localhost:8000` from Vercel;
+use `API_UPSTREAM_URL` to override the backend without exposing a browser URL.
+Rebuild after changing the upstream. FastAPI and its SQLite job store run on
+Render, outside Vercel's serverless lifecycle. `/api/inventory/health` reports
+feature availability and `RENDER_GIT_COMMIT` for deployment verification.
+For history that survives Render restarts/redeploys, attach a persistent disk and
+set `INVENTORY_DB_PATH` to a file on that volume. Run one backend instance with
+this SQLite configuration. The default filesystem is ephemeral on Render.

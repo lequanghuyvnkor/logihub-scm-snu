@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from .data import generate_synthetic_scenario
+from .region_names import region_code_number
 from .schemas import Identifier, InventoryConfig, InventoryModel, PositiveQuantity, Quantity, SyntheticDemandSpec
 
 Latitude = Annotated[float, Field(strict=True, ge=-85, le=85)]
@@ -138,7 +139,7 @@ def load_catalog() -> InventoryCatalog:
                                      source="precomputed", hubs=tuple(items))
                      for sid, items in sorted(selected.items()))
     # Regional codes follow the same 1..17 order as the public O/D demand table.
-    weights = {int(row["region_code"]): float(row["demand_weight_ton"])
+    weights = {region_code_number(row["region_code"]): float(row["demand_weight_ton"])
                for row in _read_csv(mocks / "group_A_data" / "regional_demand.csv")}
     master = _read_csv(mocks / "group_A_data" / "region_master.csv")
     # region_master uses English IDs; the CSV's row order is not used as a join key.
